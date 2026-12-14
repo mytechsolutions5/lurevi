@@ -1,6 +1,5 @@
 const fs = require('fs');
 const path = require('path');
-const { createClient } = require('@supabase/supabase-js');
 const { loadEnvConfig } = require('@next/env');
 
 // Load .env / .env.local so this script can run standalone or as part of the build
@@ -26,13 +25,8 @@ function generateSlug(text) {
 async function run() {
   console.log('Generating /shop/* -> canonical product Netlify redirects...');
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-  if (!supabaseUrl || !supabaseAnonKey) {
-    console.warn('⚠️ Supabase env vars missing. Skipping shop redirects generation.');
-    return;
-  }
+  console.log('ℹ️ Skipping Supabase shop redirects generation (migrated to Cloudflare D1).');
+  return;
 
   const supabase = createClient(supabaseUrl, supabaseAnonKey);
 

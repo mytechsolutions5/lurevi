@@ -1,6 +1,5 @@
 const fs = require('fs');
 const path = require('path');
-const { createClient } = require('@supabase/supabase-js');
 const { loadEnvConfig } = require('@next/env');
 
 // Load environment variables using Next.js built-in utility
@@ -19,15 +18,8 @@ function generateSlug(text) {
 async function run() {
   console.log('Generating Pinterest catalog...');
   try {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-    if (!supabaseUrl || !supabaseAnonKey) {
-      console.warn('⚠️ Supabase environment variables missing. Skipping Pinterest catalog generation.');
-      return;
-    }
-
-    const supabase = createClient(supabaseUrl, supabaseAnonKey);
+    console.log('ℹ️ Skipping Supabase Pinterest catalog generation (migrated to Cloudflare D1).');
+    return;
 
     // Fetch products and normal items
     const [productsRes, normalItemsRes] = await Promise.all([
