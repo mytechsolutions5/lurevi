@@ -98,20 +98,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                    categoriesLower.includes('dried fruit') || 
                    categoriesLower.includes('spice');
 
-      if (isClothing) continue;
+      if (isClothing || isFB) continue;
 
-      let productPath = '';
-      if (isFB) {
-        productPath = `/${safeProductSlug}`;
-      } else {
-        const categorySlug = categoriesList[0];
-        if (categorySlug) {
-          const safeCategorySlug = encodeURIComponent(generateSlug(String(categorySlug)));
-          productPath = `/categories/${safeCategorySlug}/${safeProductSlug}`;
-        } else {
-          productPath = `/categories/general/${safeProductSlug}`;
-        }
-      }
+      const categorySlug = categoriesList[0];
+      const safeCatLower = categorySlug ? generateSlug(String(categorySlug)) : 'general';
+      if (safeCatLower === 'normal') continue;
+      if (safeProductSlug.endsWith('-copy')) continue;
+      const safeCategorySlug = encodeURIComponent(safeCatLower);
+      const productPath = `/categories/${safeCategorySlug}/${safeProductSlug}`;
 
       entries.push({
         url: `${SITE_URL}${productPath}`,

@@ -36,7 +36,7 @@ if (products.length === 0) {
 }
 
 const categories = queryD1(
-  'SELECT id, name, slug, description, image, image_url, updated_at FROM categories;'
+  "SELECT id, name, slug, description, image, image_url, status, updated_at FROM categories WHERE status = 'active' OR status IS NULL;"
 );
 
 const blog_posts = queryD1(
