@@ -129,15 +129,16 @@ export const cloudflareClient = {
       await fetch('/api/auth/logout', { method: 'POST' });
       return { error: null };
     },
-    async verifyOtp(_params: { token_hash?: string; type?: string; phone?: string; token?: string; email?: string }) {
-      const { data } = await this.getSession();
-      if (data?.session?.user) {
-        return { data: { user: data.session.user, session: data.session }, error: null };
-      }
-      return {
-        data: { user: null, session: null },
-        error: { message: 'OTP verification is not configured on this auth backend.' },
-      };
+    async verifyOtp(params: { token_hash?: string; type?: string; phone?: string; token?: string; email?: string; userId?: string }) {
+      const res = await fetch('/api/auth/otp-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId: params.userId, email: params.email }),
+      });
+      const json = await res.json();
+      return res.ok
+        ? { data: { user: json.user, session: { user: json.user } }, error: null }
+        : { data: { user: null, session: null }, error: { message: json.error || 'OTP session failed' } };
     },
     onAuthStateChange(_cb: any) {
       return { data: { subscription: { unsubscribe: () => {} } } };

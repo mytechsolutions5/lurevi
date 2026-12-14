@@ -193,7 +193,9 @@ class PhoneAuthService {
       if (result.userId && result.tokenHash && result.loginEmail) {
         const { data: authData, error: authError } = await supabase.auth.verifyOtp({
           token_hash: result.tokenHash,
-          type: 'magiclink'
+          type: 'magiclink',
+          userId: result.userId,
+          email: result.loginEmail
         });
 
         if (authError) {
