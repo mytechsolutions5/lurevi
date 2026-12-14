@@ -1,6 +1,6 @@
 'use client'
 
-import { createClient, SupabaseClient } from '@supabase/supabase-js';
+type SupabaseClient = any;
 
 // Lazy initialization for Supabase clients
 let _supabase: SupabaseClient | null = null;
@@ -46,11 +46,6 @@ export function getSupabase(): SupabaseClient {
 export function getSupabaseAdmin(): SupabaseClient {
   if (!_supabaseAdmin) {
     _supabaseAdmin = cloudflareClient as any;
-
-    } catch (error) {
-      console.error('❌ Failed to initialize Supabase admin client:', error);
-      throw error;
-    }
   }
   return _supabaseAdmin;
 }

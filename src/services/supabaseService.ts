@@ -1,6 +1,6 @@
 'use client'
 
-import { createClient, SupabaseClient } from '@supabase/supabase-js';
+type SupabaseClient = any;
 import { Product } from '../types';
 import CurrencyService from './currencyService';
 

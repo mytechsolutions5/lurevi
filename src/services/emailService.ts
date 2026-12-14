@@ -1,7 +1,7 @@
 'use client'
 
 import { emailConfig, EmailType, EmailPriority, isValidEmail } from '../config/email';
-import { FunctionsHttpError } from '@supabase/supabase-js';
+class FunctionsHttpError extends Error { context?: any; }
 import { supabase } from './supabaseService';
 
 // Email interfaces
