@@ -32,7 +32,7 @@ export async function generateStaticParams() {
     });
   }
 
-  return params;
+  return params.length > 0 ? params : [{ categorySlug: 'abstract', productSlug: 'placeholder' }];
 }
 
 export default async function Page({ params }: Props) {
