@@ -78,9 +78,10 @@ export async function generateStaticParams() {
     .from('categories')
     .select('slug');
 
-  return (categories || []).map((category) => ({
+  const params = (categories || []).map((category) => ({
     categorySlug: category.slug,
   }));
+  return params.length > 0 ? params : [{ categorySlug: 'abstract' }];
 }
 
 export default async function CollectionPage({ params }: Props) {
