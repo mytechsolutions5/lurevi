@@ -1167,7 +1167,7 @@ const Homepage: React.FC<HomepageProps> = ({
                       {safeBestSellers.showRating && (
                         <div className="flex items-center space-x-1">
                           <Star className="w-3 h-3 text-yellow-400 fill-current" />
-                          <span>{product.rating?.toFixed(1) || '0.0'}</span>
+                          <span>{Number(product.rating || 0).toFixed(1)}</span>
                         </div>
                       )}
                     </div>
@@ -1257,7 +1257,7 @@ const Homepage: React.FC<HomepageProps> = ({
                       {safeFeaturedArtwork.showRating && (
                         <div className="flex items-center space-x-1">
                           <Star className="w-3 h-3 text-yellow-400 fill-current" />
-                          <span>{product.rating?.toFixed(1) || '0.0'}</span>
+                          <span>{Number(product.rating || 0).toFixed(1)}</span>
                         </div>
                       )}
                     </div>
