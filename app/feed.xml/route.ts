@@ -1,4 +1,4 @@
-import { cloudflareClient } from '@/src/lib/cloudflareClient';
+import { createStaticClient } from '@/lib/supabase/server';
 
 const SITE_URL = 'https://lurevi.in';
 
@@ -12,7 +12,7 @@ function escapeXml(s: string): string {
 }
 
 function getPublicSupabaseClient() {
-  return cloudflareClient as any;
+  return createStaticClient();
 }
 
 type BlogRow = {

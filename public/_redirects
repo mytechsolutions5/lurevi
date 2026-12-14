@@ -5,3 +5,46 @@
 # -------------------------------------------------------
 /shop/:slug  /categories/normal/:slug  301
 # --- END AUTO-GENERATED ---
+
+# Redirect retired /collections/* and /shop/* to /categories/*
+/collections /categories 301
+/collections/luxury-wall-art /categories/abstract 301
+/collections/:slug /categories/:slug 301
+/shop/:slug /categories/normal/:slug 301
+
+# Folded tiny categories
+/categories/woman /categories/portraits 301
+/categories/woman/:slug /categories/portraits/:slug 301
+/categories/shapes /categories/minimalist 301
+/categories/shapes/:slug /categories/minimalist/:slug 301
+/categories/photography /categories/landscape 301
+/categories/photography/:slug /categories/landscape/:slug 301
+/categories/animals /categories/wildlife 301
+/categories/animals/:slug /categories/wildlife/:slug 301
+/categories/forest /categories/nature 301
+/categories/forest/:slug /categories/nature/:slug 301
+/categories/cars /categories/automotive 301
+/categories/cars/:slug /categories/automotive/:slug 301
+/categories/impressionist /categories/abstract 301
+/categories/impressionist/:slug /categories/abstract/:slug 301
+/categories/monochrome /categories/minimalist 301
+/categories/monochrome/:slug /categories/minimalist/:slug 301
+/categories/chinese-calligraphy /categories/minimalist 301
+/categories/chinese-calligraphy/:slug /categories/minimalist/:slug 301
+/categories/classical /categories/vintage 301
+/categories/classical/:slug /categories/vintage/:slug 301
+/categories/vintage-movies /categories/pop-art 301
+/categories/vintage-movies/:slug /categories/pop-art/:slug 301
+/categories/music /categories/pop-art 301
+/categories/music/:slug /categories/pop-art/:slug 301
+/categories/street-art /categories/contemporary 301
+/categories/street-art/:slug /categories/contemporary/:slug 301
+
+# Deduplicated & fixed product slugs
+/categories/maps/steel-shadows-over-silent-waters /categories/minimalist/steel-shadows-over-silent-waters 301
+/categories/:cat/rust-racing-heritage-copy /categories/:cat/rust-racing-heritage 301
+/categories/:cat/window-to-lake-como-copy /categories/:cat/window-to-lake-como 301
+/categories/:cat/pupl-fiction-poster /categories/:cat/pulp-fiction-poster 301
+/categories/:cat/micheal-jackson-the-iconic-moonwalk /categories/:cat/michael-jackson-the-iconic-moonwalk 301
+/categories/:cat/the-red-sun-over-istanbu /categories/:cat/the-red-sun-over-istanbul 301
+/categories/:cat/caf-view-of-paris /categories/:cat/cafe-view-of-paris 301

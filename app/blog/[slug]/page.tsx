@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { cloudflareClient } from '@/src/lib/cloudflareClient';
+import { createStaticClient } from '@/lib/supabase/server';
 import { blogCoverUrl } from '@/lib/blogCover';
 import ProductCard from '@/src/components/ProductCard';
 import { marked } from 'marked';
@@ -28,7 +28,7 @@ type BlogPost = {
 };
 
 function getPublicSupabaseClient() {
-  return cloudflareClient as any;
+  return createStaticClient();
 }
 
 async function getFeaturedProducts() {

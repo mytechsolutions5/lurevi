@@ -40,3 +40,5 @@ app/api
 
 # Scratch scripts
 scratch/
+
+.d1-build-cache.json

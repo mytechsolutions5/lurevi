@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { cloudflareClient } from '@/src/lib/cloudflareClient';
+import { createStaticClient } from '@/lib/supabase/server';
 import { generateSlug } from '@/src/utils/slugUtils';
 
 const SITE_URL = 'https://lurevi.in';
@@ -22,7 +22,7 @@ const STATIC_ROUTES = [
 ] as const;
 
 function getPublicSupabaseClient() {
-  return cloudflareClient as any;
+  return createStaticClient();
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

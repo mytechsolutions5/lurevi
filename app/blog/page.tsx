@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { cloudflareClient } from '@/src/lib/cloudflareClient';
+import { createStaticClient } from '@/lib/supabase/server';
 import { blogCoverUrl } from '@/lib/blogCover';
 import BlogList, { BlogListItem } from './BlogList';
 
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 function getPublicSupabaseClient() {
-  return cloudflareClient as any;
+  return createStaticClient();
 }
 
 async function getPublishedPosts(): Promise<BlogListItem[]> {
