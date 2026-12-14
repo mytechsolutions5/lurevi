@@ -70,7 +70,7 @@ export default async function CollectionsPage() {
           <div className="mb-16 bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-lg shadow-stone-100/50 grid grid-cols-1 lg:grid-cols-12 gap-0">
             <div className="lg:col-span-6 h-64 sm:h-80 lg:h-auto relative overflow-hidden">
               <img 
-                src={getCatImage(luxuryCategory) || 'https://images.pexels.com/photos/1183992/pexels-photo-1183992.jpeg?auto=compress&cs=tinysrgb&w=800'} 
+                src="https://images.pexels.com/photos/1183992/pexels-photo-1183992.jpeg?auto=compress&cs=tinysrgb&w=800" 
                 alt="Luxury Wall Art Collection Cover" 
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
@@ -139,11 +139,6 @@ export default async function CollectionsPage() {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-                      <div className="absolute bottom-4 left-4 text-white">
-                        <span className="bg-white/20 backdrop-blur-md text-[10px] sm:text-xs font-medium px-2.5 py-0.5 rounded-full border border-white/10 uppercase tracking-wider">
-                          {category.count || 0} Pieces
-                        </span>
-                      </div>
                     </div>
                     
                     <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
