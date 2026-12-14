@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { createClient } from '@supabase/supabase-js';
+import { cloudflareClient } from '@/src/lib/cloudflareClient';
 import { generateSlug } from '@/src/utils/slugUtils';
 
 const SITE_URL = 'https://lurevi.in';
@@ -17,17 +17,12 @@ const STATIC_ROUTES = [
   { path: '/privacy', changeFrequency: 'yearly' as const, priority: 0.3 },
   { path: '/terms-and-conditions', changeFrequency: 'yearly' as const, priority: 0.3 },
   { path: '/about-us', changeFrequency: 'monthly' as const, priority: 0.5 },
-  { path: '/collections', changeFrequency: 'daily' as const, priority: 0.9 },
-  { path: '/collections/luxury-wall-art', changeFrequency: 'weekly' as const, priority: 0.8 },
   { path: '/gifts', changeFrequency: 'weekly' as const, priority: 0.8 },
   { path: '/help-center', changeFrequency: 'monthly' as const, priority: 0.5 },
 ] as const;
 
 function getPublicSupabaseClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anonKey) return null;
-  return createClient(url, anonKey);
+  return cloudflareClient as any;
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

@@ -311,9 +311,7 @@ const Homepage: React.FC<HomepageProps> = ({
     // Check if normal item
     const productSlug = product.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
-    if (isClothing) {
-      return `/clothes/${productSlug}`;
-    } else if (isFB) {
+    if (isFB) {
       return `/${productSlug}`;
     } else {
       return generateProductUrl(category, product.title);

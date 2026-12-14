@@ -1,27 +1,9 @@
 'use client'
 
 import { supabase } from './supabaseService';
-import { createClient } from '@supabase/supabase-js';
 
-// Create a service role client for admin operations
-const createServiceRoleClient = () => {
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!serviceRoleKey) {
-    console.warn('Service role key not found. Using regular client.');
-    return supabase;
-  }
-  
-  return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL,
-    serviceRoleKey,
-    {
-      auth: {
-        autoRefreshToken: false,
-        persistSession: false
-      }
-    }
-  );
-};
+// Create a service role client for admin operations (backed by Cloudflare D1)
+const createServiceRoleClient = () => supabase;
 
 export interface Coupon {
   id: string;

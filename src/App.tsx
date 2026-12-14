@@ -106,8 +106,6 @@ function AppContent() {
                   <Route path="/categories" element={<CategoriesPage />} />
                   <Route path="/browse" element={<BrowsePage />} />
                   <Route path="/shop" element={<ShopPage />} />
-                  <Route path="/fb" element={<FBPage />} />
-                  <Route path="/clothes" element={<MenClothingPage />} />
                   <Route path="/search" element={<SearchResults />} />
                   <Route path="/favorites" element={<FavoritesPage />} />
                   <Route path="/dashboard" element={<UserDashboard />} />
@@ -137,8 +135,6 @@ function AppContent() {
                   <Route path="/skeleton-test" element={<SkeletonTest />} />
                   
                   {/* Category and Product Routes - Order matters! */}
-                  {/* Clothing Product Route (must come before generic routes) */}
-                  <Route path="/clothes/:productSlug" element={<ClothingProductPage />} />
                   {/* Normal Item Route Handler - checks if slug is a normal item before category route */}
                   <Route path="/:categorySlug" element={<NormalItemRouteHandler />} />
                   <Route path="/:categorySlug/:productSlug" element={<ProductPage />} />
@@ -150,7 +146,6 @@ function AppContent() {
                   <Route path="/admin/orders" element={<AdminProtectedRoute><Orders /></AdminProtectedRoute>} />
                   <Route path="/admin/products" element={<AdminProtectedRoute><Products /></AdminProtectedRoute>} />
                   <Route path="/admin/commissioned-art" element={<AdminProtectedRoute><CommissionedArt /></AdminProtectedRoute>} />
-                  <Route path="/admin/clothes" element={<AdminProtectedRoute><Clothes /></AdminProtectedRoute>} />
                   <Route path="/admin/shipping" element={<AdminProtectedRoute><Shipping /></AdminProtectedRoute>} />
                   <Route path="/admin/returns" element={<AdminProtectedRoute><AdminReturns /></AdminProtectedRoute>} />
                   <Route path="/admin/categories" element={<AdminProtectedRoute><Categories /></AdminProtectedRoute>} />
@@ -166,7 +161,6 @@ function AppContent() {
                   <Route path="/admin/gifts" element={<AdminProtectedRoute><Gifts /></AdminProtectedRoute>} />
                   <Route path="/admin/settings" element={<AdminProtectedRoute><Settings /></AdminProtectedRoute>} />
                   <Route path="/admin/normal" element={<AdminProtectedRoute><Normal /></AdminProtectedRoute>} />
-                  <Route path="/admin/fb" element={<AdminProtectedRoute><FB /></AdminProtectedRoute>} />
       </Routes>
       {!shouldHideFooter && <Footer />}
     </div>

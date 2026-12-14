@@ -111,20 +111,20 @@ const AboutUs: React.FC = () => {
           <div className="bg-gray-100 rounded-2xl p-6 shadow-lg">
             <div className="grid grid-cols-2 gap-6">
               <div className="text-center">
-                <div className="text-3xl font-bold text-gray-800 mb-2">50K+</div>
-                <div className="text-sm text-gray-600">Happy Customers</div>
+                <div className="text-3xl font-bold text-gray-800 mb-2">450+</div>
+                <div className="text-sm text-gray-600">Curated Wall Art Prints</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-gray-800 mb-2">15K+</div>
-                <div className="text-sm text-gray-600">Unique Designs</div>
+                <div className="text-3xl font-bold text-gray-800 mb-2">300 GSM</div>
+                <div className="text-sm text-gray-600">Museum-Grade Paper</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-gray-800 mb-2">50+</div>
-                <div className="text-sm text-gray-600">Countries Served</div>
+                <div className="text-3xl font-bold text-gray-800 mb-2">Pan-India</div>
+                <div className="text-sm text-gray-600">Insured Delivery</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-gray-800 mb-2">99.9%</div>
-                <div className="text-sm text-gray-600">Satisfaction Rate</div>
+                <div className="text-3xl font-bold text-gray-800 mb-2">Framed</div>
+                <div className="text-sm text-gray-600">& Unframed Options</div>
               </div>
             </div>
           </div>

@@ -32,32 +32,20 @@ function getSupabaseConfig() {
   };
 }
 
-// Lazy getter for regular Supabase client
+import { cloudflareClient } from '@/src/lib/cloudflareClient';
+
+// Lazy getter for regular client (backed by Cloudflare D1/R2/Auth)
 export function getSupabase(): SupabaseClient {
   if (!_supabase) {
-    try {
-      const config = getSupabaseConfig();
-      _supabase = createClient(config.url, config.anonKey);
-
-    } catch (error) {
-      console.error('❌ Failed to initialize Supabase client:', error);
-      throw error;
-    }
+    _supabase = cloudflareClient as any;
   }
   return _supabase;
 }
 
-// Lazy getter for admin Supabase client
+// Lazy getter for admin client (backed by Cloudflare D1/R2/Auth)
 export function getSupabaseAdmin(): SupabaseClient {
   if (!_supabaseAdmin) {
-    try {
-      const config = getSupabaseConfig();
-      _supabaseAdmin = createClient(config.url, config.serviceKey, {
-        auth: {
-          autoRefreshToken: false,
-          persistSession: false
-        }
-      });
+    _supabaseAdmin = cloudflareClient as any;
 
     } catch (error) {
       console.error('❌ Failed to initialize Supabase admin client:', error);

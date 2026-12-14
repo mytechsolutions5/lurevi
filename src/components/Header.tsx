@@ -455,24 +455,6 @@ const Header: React.FC = () => {
               Shop
             </Link>
 
-            {navigationVisibility.clothesActive && (
-              <Link 
-                to="/clothes" 
-                onClick={() => setOptimisticPath('/clothes')}
-                className={`text-sm font-normal font-sans uppercase transition-colors px-2 py-1 rounded-md ${isActive('/clothes') ? 'bg-gray-100 text-black' : 'text-black hover:text-gray-600 hover:bg-gray-50'}`}
-              >
-                Clothes
-              </Link>
-            )}
-            {navigationVisibility.fbActive && (
-              <Link 
-                to="/fb" 
-                onClick={() => setOptimisticPath('/fb')}
-                className={`text-sm font-normal font-sans uppercase transition-colors px-2 py-1 rounded-md ${isActive('/fb') ? 'bg-gray-100 text-black' : 'text-black hover:text-gray-600 hover:bg-gray-50'}`}
-              >
-                F&B
-              </Link>
-            )}
             {canAccessAdmin(user) && (
               <Link 
                 to="/admin" 
@@ -742,30 +724,6 @@ const Header: React.FC = () => {
                 <span className="font-sans font-normal uppercase text-sm">Shop</span>
               </Link>
 
-              {navigationVisibility.clothesActive && (
-                <Link
-                  to="/clothes"
-                  className={`py-2 font-sans font-normal transition-colors ${isActive('/clothes') ? 'bg-gray-100 text-black px-2 rounded-md' : 'text-black hover:text-gray-600'}`}
-                  onClick={() => {
-                    setOptimisticPath('/clothes');
-                    setIsMenuOpen(false);
-                  }}
-                >
-                  <span className="font-sans font-normal uppercase text-sm">Clothes</span>
-                </Link>
-              )}
-              {navigationVisibility.fbActive && (
-                <Link
-                  to="/fb"
-                  className={`py-2 font-sans font-normal transition-colors ${isActive('/fb') ? 'bg-gray-100 text-black px-2 rounded-md' : 'text-black hover:text-gray-600'}`}
-                  onClick={() => {
-                    setOptimisticPath('/fb');
-                    setIsMenuOpen(false);
-                  }}
-                >
-                  <span className="font-sans font-normal uppercase text-sm">F&B</span>
-                </Link>
-              )}
               {canAccessAdmin(user) && (
                 <Link
                   to="/admin"

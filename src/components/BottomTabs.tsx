@@ -103,24 +103,6 @@ const BottomTabs: React.FC = () => {
           <span className="text-xs font-medium">Art</span>
         </Link>
 
-        {/* Clothes Tab */}
-        {navigationVisibility.clothesActive && (
-          <Link
-            to="/clothes"
-            onClick={() => setOptimisticPath('/clothes')}
-            className={`flex flex-col items-center space-y-1 px-2 py-2 rounded-lg transition-all duration-200 ${
-              isActiveTab('/clothes') 
-                ? 'text-[#ff6e00]' 
-                : 'text-gray-500 hover:text-[#ff6e00]'
-            }`}
-          >
-            <div className="flex h-8 w-8 items-center justify-center">
-              <Shirt className="w-4 h-4" />
-            </div>
-            <span className="text-xs font-medium">Clothes</span>
-          </Link>
-        )}
-
         {/* Favorites Tab - Hidden on mobile, visible on md+ screens */}
         <Link
           to="/favorites"

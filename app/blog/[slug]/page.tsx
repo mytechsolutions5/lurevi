@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { createClient } from '@supabase/supabase-js';
+import { cloudflareClient } from '@/src/lib/cloudflareClient';
 import { blogCoverUrl } from '@/lib/blogCover';
 import ProductCard from '@/src/components/ProductCard';
 import { marked } from 'marked';
@@ -28,10 +28,7 @@ type BlogPost = {
 };
 
 function getPublicSupabaseClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anonKey) return null;
-  return createClient(url, anonKey);
+  return cloudflareClient as any;
 }
 
 async function getFeaturedProducts() {

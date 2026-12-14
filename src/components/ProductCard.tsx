@@ -44,11 +44,9 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const productSlug = product.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   const isNormalItem = product.categories && product.categories.includes('Normal');
 
-  const productUrl = isClothing
-    ? `/clothes/${productSlug}`
-    : isFB
-      ? `/${productSlug}`
-      : generateProductUrl(
+  const productUrl = isFB
+    ? `/${productSlug}`
+    : generateProductUrl(
           product.categories && product.categories.length > 0
             ? product.categories[0]
             : (product as any).category || 'general',

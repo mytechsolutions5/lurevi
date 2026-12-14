@@ -1405,9 +1405,7 @@ const UserDashboard: React.FC = () => {
                             
                             const slug = generateSlug(firstItem.title);
                             
-                            if (isClothing) {
-                              navigate(`/clothes/${slug}`);
-                            } else if (isFB) {
+                            if (isFB) {
                               navigate(`/${slug}`);  // F&B products use direct URL
                             } else {
                               // Use actual category from product lookup (e.g. /minimalist/terracotta-harmony), never default to 'art'

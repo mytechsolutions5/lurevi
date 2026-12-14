@@ -285,7 +285,6 @@ const BlogAdmin: React.FC = () => {
       categoriesLower.includes('dried fruit') ||
       categoriesLower.includes('spice');
     const productSlug = product.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-    if (isClothing) return `/clothes/${productSlug}`;
     if (isFB) return `/${productSlug}`;
     return generateProductUrl(
       product.categories && product.categories.length > 0

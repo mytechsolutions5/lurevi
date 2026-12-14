@@ -3,21 +3,10 @@
 // Alternative order service that bypasses RLS for order creation
 // This uses a service role key to bypass RLS policies entirely
 
-import { createClient } from '@supabase/supabase-js';
+import { cloudflareClient } from '../lib/cloudflareClient';
 import { getGSTRate, calculateInclusiveGST } from '../utils/gstUtils';
 
-// Create a service role client that bypasses RLS
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://your-project.supabase.co';
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
-
-// Only create service client if service key is available
-const supabaseService = supabaseServiceKey ? 
-  createClient(supabaseUrl, supabaseServiceKey, {
-    auth: {
-      autoRefreshToken: false,
-      persistSession: false
-    }
-  }) : null;
+const supabaseService = cloudflareClient as any;
 
 export interface CompleteOrderData {
   customerId: string | null;

@@ -197,12 +197,7 @@ export default async function CategoryPage({ params }: Props) {
               const primaryCat = Array.isArray(p.categories) && p.categories.length > 0
                 ? generateSlug(String(p.categories[0]))
                 : categorySlug;
-              const isClothing =
-                p.gender === 'Men' || p.gender === 'Women' || p.gender === 'Unisex' ||
-                (Array.isArray(p.categories) && p.categories.some((c: string) => /men|women|unisex|clothing/i.test(c)));
-              const href = isClothing
-                ? `/clothes/${generateSlug(p.title)}`
-                : `/categories/${primaryCat}/${generateSlug(p.title)}`;
+              const href = `/categories/${primaryCat}/${generateSlug(p.title)}`;
               return (
                 <li key={p.id}>
                   <a href={href} className="hover:text-teal-800 hover:underline">

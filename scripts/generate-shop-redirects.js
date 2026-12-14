@@ -77,9 +77,7 @@ async function run() {
                  categoriesLower.includes('spice');
 
     let targetPath = '';
-    if (isClothing) {
-      targetPath = `/clothes/${itemSlug}`;
-    } else if (isFB) {
+    if (isFB) {
       targetPath = `/${itemSlug}`;
     } else {
       const categorySlug = categoriesList[0];

@@ -465,7 +465,6 @@ const STATIC_PAGES: { path: string; title: string }[] = [
   { path: '/categories/digital-art-prints', title: 'Digital Art Prints' },
   { path: '/shop', title: 'Shop' },
   { path: '/blog', title: 'Blog' },
-  { path: '/clothes', title: 'Clothes' },
   { path: '/about-us', title: 'About Us' },
   { path: '/contact-us', title: 'Contact Us' },
   { path: '/gifts', title: 'Gifts' },

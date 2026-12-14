@@ -49,7 +49,7 @@ export class ProductCatalogExportService {
    * Format product for export
    */
   private static formatProduct(product: any): ProductExportData {
-    const productUrl = `${this.baseUrl}/clothes/${product.slug || product.id}`;
+    const productUrl = `${this.baseUrl}/categories/${(product.categories?.[0] || product.category || 'general').toLowerCase().replace(/[^a-z0-9]+/g, '-')}/${product.slug || product.id}`;
     const imageUrl = product.main_image || product.images?.[0] || '';
     
     // Handle different stock quantity field names

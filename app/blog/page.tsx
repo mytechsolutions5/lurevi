@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { createClient } from '@supabase/supabase-js';
+import { cloudflareClient } from '@/src/lib/cloudflareClient';
 import { blogCoverUrl } from '@/lib/blogCover';
 import BlogList, { BlogListItem } from './BlogList';
 
@@ -34,10 +34,7 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 function getPublicSupabaseClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anonKey) return null;
-  return createClient(url, anonKey);
+  return cloudflareClient as any;
 }
 
 async function getPublishedPosts(): Promise<BlogListItem[]> {

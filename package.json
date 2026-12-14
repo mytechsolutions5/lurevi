@@ -14,8 +14,6 @@
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
-    "@supabase/ssr": "^0.5.2",
-    "@supabase/supabase-js": "^2.56.0",
     "@types/axios": "^0.9.36",
     "@types/jszip": "^3.4.0",
     "axios": "^1.12.2",

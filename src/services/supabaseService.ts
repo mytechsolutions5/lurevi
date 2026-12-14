@@ -31,17 +31,12 @@ function getSupabaseConfig() {
   };
 }
 
-// Lazy getter for Supabase client
+import { cloudflareClient } from '@/src/lib/cloudflareClient';
+
+// Lazy getter for Supabase client (backed by Cloudflare D1/R2/Auth)
 export function getSupabase(): SupabaseClient {
   if (!_supabase) {
-    try {
-      const config = getSupabaseConfig();
-      _supabase = createClient(config.url, config.anonKey);
-
-    } catch (error) {
-      console.error('❌ Failed to initialize Supabase client:', error);
-      throw error;
-    }
+    _supabase = cloudflareClient as any;
   }
   return _supabase;
 }
