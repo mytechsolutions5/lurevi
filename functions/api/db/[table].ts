@@ -23,7 +23,23 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, request, env })
     .bind(limit, offset)
     .all();
 
-  return json({ data: results });
+  const parsed = (results || []).map((row: Record<string, unknown>) => {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(row)) {
+      if (typeof v === 'string' && (v.startsWith('[') || v.startsWith('{'))) {
+        try {
+          out[k] = JSON.parse(v);
+        } catch {
+          out[k] = v;
+        }
+      } else {
+        out[k] = v;
+      }
+    }
+    return out;
+  });
+
+  return json({ data: parsed });
 };
 
 export const onRequestPost: PagesFunction<Env> = async ({ params, request, env }) => {
