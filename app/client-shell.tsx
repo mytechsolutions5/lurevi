@@ -10,6 +10,7 @@ import React, { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Providers from './providers';
 import Header from '@/src/components/Header';
+import EditorialNavbar from '@/src/components/EditorialNavbar';
 import Footer from '@/src/components/Footer';
 import BottomTabs from '@/src/components/BottomTabs';
 import PromoBar from '@/src/components/PromoBar';
@@ -89,13 +90,13 @@ export default function ClientShell({ children }: { children: React.ReactNode })
   const shouldHideHeader = HIDE_HEADER_PATHS.includes(pathname);
   const shouldHideFooter = isAdmin || HIDE_FOOTER_PATHS.includes(pathname);
 
-  const shouldHidePromoBar = isAdmin || HIDE_HEADER_PATHS.includes(pathname);
+  const shouldHidePromoBar = pathname === '/' || isAdmin || HIDE_HEADER_PATHS.includes(pathname);
 
   return (
     <Providers>
-      <div className={`min-h-screen pb-20 lg:pb-0 ${shellBackgroundClass(pathname)}`}>
+      <div className={`min-h-screen pb-20 lg:pb-0 ${!shouldHideHeader && pathname !== '/' ? 'pt-14' : ''} ${shellBackgroundClass(pathname)}`}>
         {!shouldHidePromoBar && <PromoBar />}
-        {!shouldHideHeader && <Header />}
+        {!shouldHideHeader && <EditorialNavbar />}
         <BottomTabs />
         {children}
         {!shouldHideFooter && <Footer />}

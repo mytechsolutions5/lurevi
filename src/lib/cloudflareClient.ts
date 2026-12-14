@@ -1,6 +1,6 @@
 // Drop-in Cloudflare D1/R2/Auth client shim replacing @supabase/supabase-js
 
-type Filter = { type: 'eq' | 'neq' | 'in' | 'ilike'; col: string; val: any };
+type Filter = { type: 'eq' | 'neq' | 'in' | 'ilike' | 'gte' | 'lte' | 'gt' | 'lt' | 'is'; col: string; val: any };
 
 class QueryBuilder {
   private table: string;
@@ -21,6 +21,11 @@ class QueryBuilder {
   neq(col: string, val: any) { this.filters.push({ type: 'neq', col, val }); return this; }
   in(col: string, val: any[]) { this.filters.push({ type: 'in', col, val }); return this; }
   ilike(col: string, val: string) { this.filters.push({ type: 'ilike', col, val }); return this; }
+  gte(col: string, val: any) { this.filters.push({ type: 'gte', col, val }); return this; }
+  lte(col: string, val: any) { this.filters.push({ type: 'lte', col, val }); return this; }
+  gt(col: string, val: any) { this.filters.push({ type: 'gt', col, val }); return this; }
+  lt(col: string, val: any) { this.filters.push({ type: 'lt', col, val }); return this; }
+  is(col: string, val: any) { this.filters.push({ type: 'is', col, val }); return this; }
   order(col: string, opts?: { ascending?: boolean }) {
     this.orderCol = col;
     this.orderAsc = opts?.ascending ?? true;
@@ -50,6 +55,11 @@ class QueryBuilder {
             const needle = String(f.val).replace(/%/g, '').toLowerCase();
             rows = rows.filter((r) => String(r[f.col] || '').toLowerCase().includes(needle));
           }
+          if (f.type === 'gte') rows = rows.filter((r) => r[f.col] >= f.val);
+          if (f.type === 'lte') rows = rows.filter((r) => r[f.col] <= f.val);
+          if (f.type === 'gt') rows = rows.filter((r) => r[f.col] > f.val);
+          if (f.type === 'lt') rows = rows.filter((r) => r[f.col] < f.val);
+          if (f.type === 'is') rows = rows.filter((r) => (f.val === null ? r[f.col] == null : r[f.col] === f.val));
         }
         if (this.orderCol) {
           const c = this.orderCol;
@@ -93,6 +103,15 @@ class QueryBuilder {
 
 export const cloudflareClient = {
   from: (table: string) => new QueryBuilder(table),
+  channel: (_name: string) => {
+    const ch = {
+      on: (_event: string, _filter: any, _cb?: any) => ch,
+      subscribe: (_cb?: any) => ch,
+      unsubscribe: () => Promise.resolve('ok'),
+    };
+    return ch;
+  },
+  removeChannel: (_channel: any) => Promise.resolve('ok'),
   auth: {
     async getUser() {
       try {
@@ -129,6 +148,9 @@ export const cloudflareClient = {
       await fetch('/api/auth/logout', { method: 'POST' });
       return { error: null };
     },
+    async setSession(_tokens: { access_token?: string; refresh_token?: string }) {
+      return this.getSession();
+    },
     async verifyOtp(params: { token_hash?: string; type?: string; phone?: string; token?: string; email?: string; userId?: string }) {
       const res = await fetch('/api/auth/otp-session', {
         method: 'POST',
@@ -143,6 +165,9 @@ export const cloudflareClient = {
     onAuthStateChange(_cb: any) {
       return { data: { subscription: { unsubscribe: () => {} } } };
     },
+  },
+  async rpc(_fn: string, _args?: Record<string, any>) {
+    return { data: null, error: null };
   },
   storage: {
     from: (bucket: string) => ({

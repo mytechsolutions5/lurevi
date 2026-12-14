@@ -47,6 +47,7 @@ export interface Gallery3DArtwork {
   theme?: string;
   imageFile?: string;
   imageUrl?: string;
+  link?: string;
   matchTokens?: string[];
   description: string;
 }
@@ -1654,16 +1655,12 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
 
           ctx.textAlign = 'left';
           ctx.fillStyle = '#242220';
-          ctx.font = '700 40px "Cormorant Garamond", Georgia, serif';
-          ctx.fillText(art.artist, 12, 48);
-
-          ctx.fillStyle = '#3B3834';
-          ctx.font = 'italic 500 35px "Cormorant Garamond", Georgia, serif';
-          ctx.fillText(art.title, 12, 92);
+          ctx.font = '700 42px "Cormorant Garamond", Georgia, serif';
+          ctx.fillText(art.title, 12, 56, 488);
 
           ctx.fillStyle = '#5C5852';
-          ctx.font = '500 18px "JetBrains Mono", monospace';
-          ctx.fillText(`${art.year} · ${art.type}`, 12, 130);
+          ctx.font = '500 20px "JetBrains Mono", monospace';
+          ctx.fillText(`${art.year} · ${art.type}`, 12, 102);
 
           return c;
         }
@@ -1682,16 +1679,12 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
 
           ctx.fillStyle = '#242220';
           ctx.font = '600 18px Inter, sans-serif';
-          ctx.fillText(art.artist, 16, 36);
-
-          ctx.fillStyle = '#524E49';
-          ctx.font = 'italic 16px "Cormorant Garamond", Georgia, serif';
-          ctx.fillText(art.title.slice(0, 22), 16, 62);
+          ctx.fillText(art.title.slice(0, 20), 16, 42, 188);
 
           ctx.fillStyle = '#8C867E';
-          ctx.fillRect(16, 82, 125, 3);
-          ctx.fillRect(16, 94, 96, 3);
-          ctx.fillRect(16, 114, 58, 3);
+          ctx.fillRect(16, 68, 125, 3);
+          ctx.fillRect(16, 82, 96, 3);
+          ctx.fillRect(16, 104, 58, 3);
 
           return c;
         }
@@ -1744,7 +1737,12 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
               const img = new Image();
               img.crossOrigin = 'anonymous';
               img.onload = () => applyLoadedImageToArtwork(art.id, img);
-              img.onerror = () => {};
+              img.onerror = () => {
+                const proxyImg = new Image();
+                proxyImg.crossOrigin = 'anonymous';
+                proxyImg.onload = () => applyLoadedImageToArtwork(art.id, proxyImg);
+                proxyImg.src = `/api/image-proxy?url=${encodeURIComponent(art.imageUrl!)}`;
+              };
               img.src = art.imageUrl;
               return;
             }
@@ -3294,6 +3292,17 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
           const idx = ARTWORKS.findIndex((a) => a.id === artId);
           if (idx === -1) return;
           const art = ARTWORKS[idx];
+          if (art.link) {
+            window.location.href = art.link;
+            return;
+          }
+          if (galleryConfig?.artworks && galleryConfig.artworks.length > 0) {
+            const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+            const catSlug = slugify((art as any).category || 'world-cities');
+            const prodSlug = slugify(art.title);
+            window.location.href = `/categories/${catSlug}/${prodSlug}`;
+            return;
+          }
           clearImageFocus();
           state.activeArtId = artId;
           state.isZoomed = false;
@@ -3967,140 +3976,6 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
         }
       `}</style>
 
-      {/* TOP EDITORIAL NAVIGATION BAR */}
-      <header
-        id="main-header"
-        className="fixed top-0 inset-x-0 z-40 h-14 px-4 sm:px-6 lg:px-8 flex items-center justify-between transition-colors duration-300 glass-cream"
-      >
-        <div className="flex items-center gap-5 lg:gap-7">
-          <button
-            id="brand-home-btn"
-            type="button"
-            className="font-serif-editorial text-2xl sm:text-[26px] font-bold tracking-[-0.02em] text-[#222538] hover:opacity-80 transition-opacity cursor-pointer"
-          >
-            Zestwell
-          </button>
-
-          <nav className="hidden md:flex items-center gap-5 text-[13px] font-medium text-[#6B655D]">
-            <button type="button" data-nav-action="list" className="hover:text-[#222538] transition-colors cursor-pointer">
-              Index
-            </button>
-            <button type="button" data-nav-action="gallery" className="hover:text-[#222538] transition-colors cursor-pointer">
-              Shop
-            </button>
-            <button type="button" data-nav-action="info" className="hover:text-[#222538] transition-colors cursor-pointer">
-              Info
-            </button>
-            <button type="button" data-nav-action="list" className="hover:text-[#222538] transition-colors cursor-pointer">
-              Auctions
-            </button>
-            <button type="button" data-nav-action="info" className="hover:text-[#222538] transition-colors cursor-pointer">
-              Help
-            </button>
-          </nav>
-        </div>
-
-        <div className="flex items-center gap-2 sm:gap-2.5">
-          <div className="relative hidden sm:flex items-center">
-            <svg
-              className="w-3.5 h-3.5 text-[#8A8277] absolute left-3 pointer-events-none"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input
-              id="search-input"
-              type="text"
-              placeholder="Search..."
-              aria-label="Search artworks or artists"
-              className="w-36 lg:w-48 pl-8 pr-11 py-1.5 rounded-full bg-[#FAF8F3] border border-[#2A2E47]/15 text-xs text-[#222538] placeholder:text-[#8E867B] focus:outline-none focus:border-[#2A2E47]/45 transition-all"
-            />
-            <span className="pointer-events-none absolute right-2.5 px-1.5 py-0.5 rounded text-[10px] font-mono-label text-[#8E867B] bg-[#EFECE5] border border-[#2A2E47]/10">
-              ⌘K
-            </span>
-          </div>
-
-          <div className="relative">
-            <select
-              id="currency-select"
-              aria-label="Select currency"
-              className="appearance-none pl-3 pr-7 py-1.5 rounded-full bg-[#FAF8F3] border border-[#2A2E47]/15 text-[11px] font-medium tracking-[0.04em] text-[#2A2E47] cursor-pointer focus:outline-none focus:border-[#2A2E47]/45"
-            >
-              <option value="USD">USD</option>
-              <option value="EUR">EUR</option>
-              <option value="GBP">GBP</option>
-            </select>
-            <svg
-              className="w-3 h-3 text-[#6E675E] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </div>
-
-          <button
-            id="upload-photos-btn"
-            type="button"
-            title="Load custom photos directly onto the 3D gallery frames"
-            aria-label="Load custom photos"
-            className="p-2 rounded-full text-[#3D3A36] hover:bg-[#2A2E47]/[0.07] transition-colors cursor-pointer"
-          >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-          </button>
-          <input id="photo-upload-input" type="file" accept="image/*" multiple className="hidden" />
-
-          <button
-            id="favorites-btn"
-            type="button"
-            title="Saved Artworks"
-            aria-label="Saved Artworks"
-            className="relative p-2 rounded-full text-[#3D3A36] hover:bg-[#2A2E47]/[0.07] transition-colors cursor-pointer"
-          >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-            </svg>
-            <span
-              id="fav-badge"
-              className="hidden absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-[#D95D39] text-white text-[9px] font-semibold flex items-center justify-center"
-            >
-              0
-            </span>
-          </button>
-
-          <button
-            id="bag-btn"
-            type="button"
-            title="Collector's Bag"
-            aria-label="Collector's Bag"
-            className="relative p-2 rounded-full text-[#3D3A36] hover:bg-[#2A2E47]/[0.07] transition-colors cursor-pointer"
-          >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <path d="M16 10a4 4 0 0 1-8 0"></path>
-            </svg>
-            <span
-              id="bag-badge"
-              className="hidden absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-[#2A2E47] text-[#FBF7EE] text-[9px] font-semibold flex items-center justify-center"
-            >
-              0
-            </span>
-          </button>
-        </div>
-      </header>
-
       {/* 3D CURVED GALLERY VIEWPORT (FIXED HERO) */}
       <div id="gallery-canvas-wrap">
         <canvas id="gallery-canvas" aria-label="Interactive 3D Curved Art Gallery"></canvas>
@@ -4149,32 +4024,14 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
         </div>
 
         <div className="fixed bottom-7 sm:bottom-9 left-6 sm:left-10 lg:left-12 right-6 sm:right-auto flex flex-col items-start">
-          <div className="flex items-center gap-2.5 mb-1.5">
-            <span className="font-mono-label text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#FAF7F0] drop-shadow-[0_1px_4px_rgba(32,26,20,0.45)]">
-              YOU ARE WALKING PAST
-            </span>
-            <span
-              id="nearest-art-tag"
-              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/25 backdrop-blur-sm text-[#FAF7F0] text-[10px] font-medium tracking-[0.02em] drop-shadow-[0_1px_3px_rgba(32,26,20,0.3)]"
-            >
-              01 / 16 · Grapefruit Halves
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
-            <h1 className="font-display-condensed text-[52px] sm:text-[78px] lg:text-[98px] leading-[0.86] tracking-[0.015em] uppercase text-[#26294A] select-none">
-              CITRUS SEASON
-            </h1>
-
-            <button
-              id="enter-collection-btn"
-              type="button"
-              className="pointer-events-auto group inline-flex items-center gap-1.5 pb-1 border-b border-[#26294A]/75 font-mono-label text-[11px] sm:text-xs tracking-[0.12em] uppercase text-[#26294A] hover:opacity-70 transition-opacity cursor-pointer"
-            >
-              <span>ENTER THE COLLECTION</span>
-              <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
-            </button>
-          </div>
+          <button
+            id="enter-collection-btn"
+            type="button"
+            className="pointer-events-auto group inline-flex items-center gap-1.5 pb-1 border-b border-[#26294A]/75 font-mono-label text-[11px] sm:text-xs tracking-[0.12em] uppercase text-[#26294A] hover:opacity-70 transition-opacity cursor-pointer"
+          >
+            <span>ENTER THE COLLECTION</span>
+            <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </button>
         </div>
 
         <div className="pointer-events-auto fixed bottom-10 sm:bottom-16 right-6 sm:right-10 lg:right-12 flex flex-col items-end gap-3">

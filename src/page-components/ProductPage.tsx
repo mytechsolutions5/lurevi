@@ -375,7 +375,7 @@ const ProductPage: React.FC<ProductPageProps> = ({ initialProduct }) => {
   // Show product not found only after loading is complete
   if (!product && !loading && !transitionLoading) {
     return (
-      <div className="min-h-screen bg-[#ffffff] flex items-center justify-center">
+      <div className="min-h-screen bg-[#FBF7EE] flex items-center justify-center">
         <div className="text-center px-4">
           <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <Package className="w-8 h-8 text-gray-400" />
@@ -392,7 +392,7 @@ const ProductPage: React.FC<ProductPageProps> = ({ initialProduct }) => {
 
   if (!NavigationVisibilityService.isProductVisible(product)) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
+      <div className="min-h-screen bg-[#FBF7EE] flex items-center justify-center">
         <div className="text-center px-4">
           <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <Package className="w-8 h-8 text-gray-400" />
@@ -624,7 +624,7 @@ const ProductPage: React.FC<ProductPageProps> = ({ initialProduct }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#ffffff]" onContextMenu={handleContextMenu}>
+    <div className="min-h-screen bg-[#FBF7EE]" onContextMenu={handleContextMenu}>
       <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-2 sm:py-4 lg:py-6">
         {/* Breadcrumb */}
         <div className="flex items-center space-x-2 text-xs sm:text-sm text-gray-500 mb-6 font-sans font-normal overflow-x-auto whitespace-nowrap scrollbar-hide py-1">
@@ -1323,7 +1323,7 @@ const ProductPage: React.FC<ProductPageProps> = ({ initialProduct }) => {
         {/* On-Page Content & Spec Table for SEO */}
         {!isFBCategory && !isClothing && !isNormalItem && (
           <div className="w-full px-3 sm:px-4 lg:px-6 mb-8 mt-4">
-            <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <div className="bg-[#F2E9D9] rounded-2xl border border-[#2A2E47]/[0.07] p-6 shadow-sm">
               <h2 className="text-lg font-bold text-gray-900 mb-4 font-sans">Artwork Details & Print Specifications</h2>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
