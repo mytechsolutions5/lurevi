@@ -101,7 +101,7 @@ export async function generateStaticParams() {
     });
   }
 
-  return params;
+  return params.length > 0 ? params : [{ categorySlug: 'abstract', productSlug: 'placeholder' }];
 }
 
 export const revalidate = 3600;

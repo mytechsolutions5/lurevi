@@ -136,9 +136,10 @@ export async function generateStaticParams() {
       .select('slug')
       .eq('status', 'published')
       .limit(200);
-    return (data || []).filter((row) => row?.slug).map((row) => ({ slug: String(row.slug) }));
+    const params = (data || []).filter((row) => row?.slug).map((row) => ({ slug: String(row.slug) }));
+    return params.length > 0 ? params : [{ slug: 'modern-abstract-wall-art-india-the-2026-buyers-guide' }];
   } catch {
-    return [];
+    return [{ slug: 'modern-abstract-wall-art-india-the-2026-buyers-guide' }];
   }
 }
 
