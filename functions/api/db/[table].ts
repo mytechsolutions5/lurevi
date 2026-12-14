@@ -23,6 +23,12 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, request, env })
     .bind(limit, offset)
     .all();
 
+  const NUMERIC_COLS = new Set([
+    'price', 'compare_at_price', 'rating', 'discount_value', 'min_order_amount',
+    'subtotal', 'discount', 'shipping_cost', 'total', 'balance', 'amount',
+    'count', 'sort_order', 'stock_quantity', 'used_count', 'max_uses', 'score',
+  ]);
+
   const parsed = (results || []).map((row: Record<string, unknown>) => {
     const out: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(row)) {
@@ -32,6 +38,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, request, env })
         } catch {
           out[k] = v;
         }
+      } else if (typeof v === 'string' && NUMERIC_COLS.has(k) && v.trim() !== '' && !Number.isNaN(Number(v))) {
+        out[k] = Number(v);
       } else {
         out[k] = v;
       }
