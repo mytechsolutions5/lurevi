@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -370,4 +372,129 @@ select.status-pill-select:active {
   line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+
+/* Global Editorial Theme for non-admin pages */
+body {
+  background-color: #F6F3EC;
+  color: #6B655D;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lurevi-editorial-shell {
+  background-color: #F6F3EC;
+  color: #6B655D;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.lurevi-editorial-shell .min-h-screen.bg-white,
+.lurevi-editorial-shell .min-h-screen.bg-\[\#ffffff\],
+.lurevi-editorial-shell .min-h-screen.bg-\[\#FBF7EE\] {
+  background-color: #F6F3EC !important;
+}
+
+.lurevi-editorial-shell .bg-white,
+.lurevi-editorial-shell .bg-white\/95,
+.lurevi-editorial-shell .bg-white\/90,
+.lurevi-editorial-shell .bg-white\/80,
+.lurevi-editorial-shell .bg-white\/70,
+.lurevi-editorial-shell .bg-\[\#ffffff\],
+.lurevi-editorial-shell .bg-\[\#FFFFFF\],
+.lurevi-editorial-shell .bg-\[\#F2E9D9\],
+.lurevi-editorial-shell .bg-gray-50,
+.lurevi-editorial-shell .bg-gray-100 {
+  background-color: #F6F3EC !important;
+  border: 1px solid rgba(42, 46, 71, 0.14) !important;
+  box-shadow: 0 8px 24px -8px rgba(38, 41, 74, 0.08), 0 2px 6px -2px rgba(38, 41, 74, 0.04) !important;
+}
+
+.lurevi-editorial-shell section,
+.lurevi-editorial-shell footer {
+  background-color: #F6F3EC !important;
+  background-image: none !important;
+}
+
+.lurevi-editorial-shell .text-gray-900,
+.lurevi-editorial-shell .text-slate-900,
+.lurevi-editorial-shell .text-gray-800,
+.lurevi-editorial-shell .text-gray-700,
+.lurevi-editorial-shell .text-gray-600,
+.lurevi-editorial-shell .text-gray-500,
+.lurevi-editorial-shell .text-slate-600 {
+  color: #6B655D !important;
+}
+
+.lurevi-editorial-shell select {
+  background-color: #F6F3EC !important;
+  border: 1px solid rgba(42, 46, 71, 0.18) !important;
+  border-radius: 0.5rem !important;
+  color: #6B655D !important;
+  font-size: 0.8125rem;
+}
+
+.lurevi-editorial-shell .bg-gray-900,
+.lurevi-editorial-shell .bg-black,
+.lurevi-editorial-shell .bg-slate-900 {
+  background-color: #26294A !important;
+  color: #FBF7EE !important;
+}
+
+.lurevi-editorial-shell .bg-gray-900:hover,
+.lurevi-editorial-shell .bg-black:hover,
+.lurevi-editorial-shell .bg-slate-900:hover {
+  background-color: #363A63 !important;
+}
+
+/* Match homepage LUREVI logo font, size, and weight across all pages */
+.lurevi-editorial-shell footer h2:first-of-type,
+.lurevi-editorial-shell .lurevi-brand-logo {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 1.625rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Rounded rectangle corners for cards, containers, and thumbnails */
+.lurevi-editorial-shell .bg-white,
+.lurevi-editorial-shell .bg-white\/95,
+.lurevi-editorial-shell .bg-white\/90,
+.lurevi-editorial-shell .bg-white\/80,
+.lurevi-editorial-shell .bg-white\/70,
+.lurevi-editorial-shell .bg-\[\#ffffff\],
+.lurevi-editorial-shell .bg-\[\#FFFFFF\],
+.lurevi-editorial-shell .bg-\[\#F2E9D9\] {
+  border-radius: 14px !important;
+  overflow: hidden;
+}
+
+.lurevi-editorial-shell button:has(img) {
+  border-radius: 10px !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.lurevi-editorial-shell button:has(img) img {
+  border-radius: 0 !important;
+}
+
+.lurevi-editorial-shell button[class*="bg-"]:not([class*="bg-transparent"]):not(:has(img)),
+.lurevi-editorial-shell button[class*="border-gray-"]:not(:has(img)),
+.lurevi-editorial-shell button[type="submit"] {
+  border-radius: 9999px !important;
+}
+
+/* Remove green and blue accent text colors globally on public pages */
+.lurevi-editorial-shell [class*="text-teal-"],
+.lurevi-editorial-shell [class*="text-emerald-"],
+.lurevi-editorial-shell [class*="text-green-"],
+.lurevi-editorial-shell [class*="text-blue-"],
+.lurevi-editorial-shell [class*="text-indigo-"],
+.lurevi-editorial-shell [class*="text-cyan-"] {
+  color: #6B655D !important;
+}
+
+.lurevi-editorial-shell img {
+  border-radius: 14px;
 }

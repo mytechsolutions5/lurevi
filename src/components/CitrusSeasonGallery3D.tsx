@@ -2455,8 +2455,8 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
 
         function getResponsiveFov() {
           const aspect = window.innerWidth / Math.max(1, window.innerHeight);
-          if (aspect < 0.85) return 68;
-          if (aspect < 1.15) return 60;
+          if (aspect < 0.85) return 84;
+          if (aspect < 1.15) return 66;
           return 54;
         }
 

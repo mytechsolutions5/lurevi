@@ -1,0 +1,101 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/auth/login",
+      "mountPath": "/api/auth",
+      "method": "POST",
+      "module": [
+        "api/auth/login.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/auth/logout",
+      "mountPath": "/api/auth",
+      "method": "POST",
+      "module": [
+        "api/auth/logout.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/auth/me",
+      "mountPath": "/api/auth",
+      "method": "GET",
+      "module": [
+        "api/auth/me.ts:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/auth/otp-session",
+      "mountPath": "/api/auth",
+      "method": "POST",
+      "module": [
+        "api/auth/otp-session.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/auth/signup",
+      "mountPath": "/api/auth",
+      "method": "POST",
+      "module": [
+        "api/auth/signup.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/db/:table",
+      "mountPath": "/api/db",
+      "method": "DELETE",
+      "module": [
+        "api/db/[table].ts:onRequestDelete"
+      ]
+    },
+    {
+      "routePath": "/api/db/:table",
+      "mountPath": "/api/db",
+      "method": "GET",
+      "module": [
+        "api/db/[table].ts:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/db/:table",
+      "mountPath": "/api/db",
+      "method": "PATCH",
+      "module": [
+        "api/db/[table].ts:onRequestPatch"
+      ]
+    },
+    {
+      "routePath": "/api/db/:table",
+      "mountPath": "/api/db",
+      "method": "POST",
+      "module": [
+        "api/db/[table].ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/storage/:bucket",
+      "mountPath": "/api/storage",
+      "method": "DELETE",
+      "module": [
+        "api/storage/[bucket].ts:onRequestDelete"
+      ]
+    },
+    {
+      "routePath": "/api/storage/:bucket",
+      "mountPath": "/api/storage",
+      "method": "GET",
+      "module": [
+        "api/storage/[bucket].ts:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/storage/:bucket",
+      "mountPath": "/api/storage",
+      "method": "POST",
+      "module": [
+        "api/storage/[bucket].ts:onRequestPost"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}

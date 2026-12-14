@@ -393,3 +393,91 @@ select.status-pill-select:active {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+
+/* Global Editorial Theme for non-admin pages */
+body {
+  background-color: #F6F3EC;
+  color: #222538;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lurevi-editorial-shell {
+  background-color: #F6F3EC;
+  color: #222538;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.lurevi-editorial-shell .min-h-screen.bg-white,
+.lurevi-editorial-shell .min-h-screen.bg-\[\#ffffff\],
+.lurevi-editorial-shell .min-h-screen.bg-\[\#FBF7EE\] {
+  background-color: #F6F3EC !important;
+}
+
+.lurevi-editorial-shell .bg-white,
+.lurevi-editorial-shell .bg-white\/95,
+.lurevi-editorial-shell .bg-white\/90,
+.lurevi-editorial-shell .bg-white\/80,
+.lurevi-editorial-shell .bg-white\/70,
+.lurevi-editorial-shell .bg-\[\#ffffff\],
+.lurevi-editorial-shell .bg-\[\#FFFFFF\],
+.lurevi-editorial-shell .bg-\[\#F2E9D9\],
+.lurevi-editorial-shell .bg-gray-50,
+.lurevi-editorial-shell .bg-gray-100 {
+  background-color: #F6F3EC !important;
+  border-color: rgba(42, 46, 71, 0.12) !important;
+}
+
+.lurevi-editorial-shell select {
+  background-color: #FAF8F3 !important;
+  border-color: rgba(42, 46, 71, 0.15) !important;
+  color: #222538 !important;
+  font-size: 0.8125rem;
+}
+
+.lurevi-editorial-shell .bg-gray-900,
+.lurevi-editorial-shell .bg-black {
+  background-color: #26294A !important;
+  color: #FBF7EE !important;
+}
+
+.lurevi-editorial-shell .bg-gray-900:hover,
+.lurevi-editorial-shell .bg-black:hover {
+  background-color: #363A63 !important;
+}
+
+.lurevi-editorial-shell section,
+.lurevi-editorial-shell footer {
+  background-color: #F6F3EC !important;
+  background-image: none !important;
+}
+
+.lurevi-editorial-shell footer a,
+.lurevi-editorial-shell section a:not([class*="bg-"]) {
+  color: #6B655D;
+}
+
+.lurevi-editorial-shell footer a:hover,
+.lurevi-editorial-shell section a:not([class*="bg-"]):hover {
+  color: #222538;
+}
+
+.lurevi-editorial-shell .text-gray-900,
+.lurevi-editorial-shell .text-slate-900,
+.lurevi-editorial-shell .text-gray-800,
+.lurevi-editorial-shell .text-gray-700,
+.lurevi-editorial-shell .text-gray-600,
+.lurevi-editorial-shell .text-gray-500,
+.lurevi-editorial-shell .text-slate-600 {
+  color: #6B655D !important;
+}
+
+.lurevi-editorial-shell .bg-slate-900 {
+  background-color: #26294A !important;
+  color: #FBF7EE !important;
+}
+
+.lurevi-editorial-shell .bg-slate-900:hover {
+  background-color: #363A63 !important;
+}

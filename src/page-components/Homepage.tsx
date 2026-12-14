@@ -718,12 +718,12 @@ const Homepage: React.FC<HomepageProps> = ({
   }
 
   return (
-    <div className="min-h-screen bg-[#ffffff]">
+    <div className="min-h-screen bg-[#F6F3EC]">
       {/* Fixed 3D Curved Gallery Hero Section */}
       <CitrusSeasonGallery3D galleryConfig={homepageSettings?.hero_section?.gallery_3d} />
 
       {/* Page Sections that scroll over the fixed 3D gallery once it reaches the end */}
-      <div className="relative z-20 bg-[#ffffff] shadow-[0_-20px_60px_rgba(0,0,0,0.12)]">
+      <div className="relative z-20 bg-[#F6F3EC] shadow-[0_-20px_60px_rgba(0,0,0,0.12)]">
       {/* Single Banner Hero Section */}
       {homepageSettings?.hero_section?.single_banner?.enabled && (
         <SingleBannerHeroSection config={homepageSettings.hero_section.single_banner} />
@@ -743,7 +743,7 @@ const Homepage: React.FC<HomepageProps> = ({
 
       {/* Standard Hero Section */}
       {homepageSettings?.hero_section?.enabled !== false && (
-        <section className="pt-3 pb-8 px-4 bg-[#ffffff]">
+        <section className="pt-3 pb-8 px-4 bg-[#F6F3EC]">
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Main Card */}
             <div
@@ -1198,7 +1198,7 @@ const Homepage: React.FC<HomepageProps> = ({
 
       <LazyHomeSection minHeight="min-h-[320px] md:min-h-[400px]">
       {/* Featured Artwork Section */}
-      <section className="py-12 px-4 bg-[#ffffff]">
+      <section className="py-12 px-4 bg-[#F6F3EC]">
         <div className="max-w-7xl mx-auto">
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

@@ -7,13 +7,19 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       return json({ error: 'userId or email required' }, 400);
     }
 
-    const user = await env.lurevi_db
+    let user = await env.lurevi_db
       .prepare('SELECT id, email, full_name, role, avatar_url FROM users WHERE id = ? OR email = ?')
       .bind(userId || '', (email || '').toLowerCase().trim())
       .first<any>();
 
     if (!user) {
-      return json({ error: 'User not found' }, 404);
+      const newId = userId || crypto.randomUUID();
+      const newEmail = (email || `${newId}@phone.lurevi.local`).toLowerCase().trim();
+      await env.lurevi_db
+        .prepare('INSERT INTO users (id, email, full_name, role) VALUES (?, ?, ?, ?)')
+        .bind(newId, newEmail, 'Customer', 'customer')
+        .run();
+      user = { id: newId, email: newEmail, full_name: 'Customer', role: 'customer', avatar_url: null };
     }
 
     const secret = env.JWT_SECRET || 'lurevi-dev-secret-change-me';

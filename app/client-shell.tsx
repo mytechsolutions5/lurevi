@@ -87,14 +87,14 @@ export default function ClientShell({ children }: { children: React.ReactNode })
     }
   }, []);
   const isAdmin = pathname.startsWith('/admin');
-  const shouldHideHeader = HIDE_HEADER_PATHS.includes(pathname);
+  const shouldHideHeader = isAdmin || HIDE_HEADER_PATHS.includes(pathname);
   const shouldHideFooter = isAdmin || HIDE_FOOTER_PATHS.includes(pathname);
 
   const shouldHidePromoBar = pathname === '/' || isAdmin || HIDE_HEADER_PATHS.includes(pathname);
 
   return (
     <Providers>
-      <div className={`min-h-screen pb-20 lg:pb-0 ${!shouldHideHeader && pathname !== '/' ? 'pt-14' : ''} ${shellBackgroundClass(pathname)}`}>
+      <div className={`min-h-screen pb-20 lg:pb-0 ${!isAdmin ? 'lurevi-editorial-shell bg-[#F6F3EC]' : ''} ${!shouldHideHeader && pathname !== '/' ? 'pt-14' : ''} ${shellBackgroundClass(pathname)}`}>
         {!shouldHidePromoBar && <PromoBar />}
         {!shouldHideHeader && <EditorialNavbar />}
         <BottomTabs />

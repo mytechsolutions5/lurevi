@@ -153,10 +153,9 @@ export default async function CollectionsPage() {
                       <div className="pt-2">
                         <Link 
                           href={`/categories/${category.slug}`}
-                          className="inline-flex items-center space-x-1 text-xs sm:text-sm font-semibold text-teal-700 hover:text-teal-900 group-hover:underline"
+                          className="inline-flex items-center text-xs sm:text-sm font-semibold text-[#6B655D] hover:text-[#222538] group-hover:underline"
                         >
                           <span>Explore Styles</span>
-                          <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" />
                         </Link>
                       </div>
                     </div>

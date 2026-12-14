@@ -19,7 +19,7 @@ const ProductTabs: React.FC<ProductTabsProps> = ({ tabs, activeTab, onTabChange 
   const activeTabContent = tabs.find((tab) => tab.id === activeTab)?.content;
 
   return (
-    <div className="w-full bg-white rounded-2xl shadow-xl border border-gray-100 p-2 sm:p-3 font-['Inter']">
+    <div className="w-full bg-[#F2E9D9] rounded-2xl shadow-xl border border-[#2A2E47]/[0.07] p-2 sm:p-3 font-['Inter']">
       {/* Tab Headers */}
       <div className="border-b border-gray-200 mb-4">
         <div 

@@ -174,7 +174,7 @@ const BentoHeroSection: React.FC<BentoHeroSectionProps> = ({ cards }) => {
   };
 
   return (
-    <section className="pt-3 pb-8 px-4 bg-[#ffffff]">
+    <section className="pt-3 pb-8 px-4 bg-[#F6F3EC]">
       <div className="max-w-7xl mx-auto">
 
         {/* Desktop: adjustable bento spans */}
