@@ -13,6 +13,7 @@ import HomepageSkeleton from '../components/HomepageSkeleton';
 import OptimizedImage from '../components/OptimizedImage';
 import BentoHeroSection from '../components/BentoHeroSection';
 import SingleBannerHeroSection from '../components/SingleBannerHeroSection';
+import CitrusSeasonGallery3D from '../components/CitrusSeasonGallery3D';
 import LazyHomeSection from '../components/LazyHomeSection';
 import PopularCategoriesSection from '../components/PopularCategoriesSection';
 import { NavigationVisibilityService } from '../services/navigationVisibilityService';
@@ -718,7 +719,11 @@ const Homepage: React.FC<HomepageProps> = ({
 
   return (
     <div className="min-h-screen bg-[#ffffff]">
+      {/* Fixed 3D Curved Gallery Hero Section */}
+      <CitrusSeasonGallery3D galleryConfig={homepageSettings?.hero_section?.gallery_3d} />
 
+      {/* Page Sections that scroll over the fixed 3D gallery once it reaches the end */}
+      <div className="relative z-20 bg-[#ffffff] shadow-[0_-20px_60px_rgba(0,0,0,0.12)]">
       {/* Single Banner Hero Section */}
       {homepageSettings?.hero_section?.single_banner?.enabled && (
         <SingleBannerHeroSection config={homepageSettings.hero_section.single_banner} />
@@ -1674,7 +1679,7 @@ const Homepage: React.FC<HomepageProps> = ({
           </p>
         </div>
       </section>
-
+      </div>
     </div>
   );
 };

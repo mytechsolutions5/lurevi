@@ -129,6 +129,14 @@ const HomepageManagement: React.FC = () => {
               ...savedSettings.hero_section.single_banner
             });
           }
+          if (savedSettings.hero_section.gallery_3d) {
+            setGallery3D({
+              enabled: savedSettings.hero_section.gallery_3d.enabled !== false,
+              artworks: Array.isArray(savedSettings.hero_section.gallery_3d.artworks)
+                ? savedSettings.hero_section.gallery_3d.artworks
+                : []
+            });
+          }
         }
         if (savedSettings.image_slider) {
           setImageSlider(savedSettings.image_slider);
@@ -245,6 +253,13 @@ const HomepageManagement: React.FC = () => {
     overlayOpacity: 40,
     alignment: 'center'
   });
+
+  // 3D Hero Gallery State
+  const [gallery3D, setGallery3D] = useState<{ enabled: boolean; artworks: any[] }>({
+    enabled: true,
+    artworks: []
+  });
+  const [gallery3DUploadState, setGallery3DUploadState] = useState<Record<number, 'uploading' | 'done' | 'error'>>({});
 
   // Bento Hero State
   const [bentoHero, setBentoHero] = useState<{ cards: any[], enabled?: boolean }>({
@@ -571,7 +586,8 @@ const HomepageManagement: React.FC = () => {
           ...heroSection,
           bento_cards: bentoHero.cards,
           bento_enabled: bentoHero.enabled,
-          single_banner: singleBannerHero
+          single_banner: singleBannerHero,
+          gallery_3d: gallery3D
         },
         image_slider: imageSlider,
         featured_grid: featuredGrid,
@@ -651,6 +667,236 @@ const HomepageManagement: React.FC = () => {
     switch (type) {
       case 'promoBar': return <Megaphone className={ic} />;
       case 'singleBannerHero': return <Sparkles className={ic} />;
+      case 'gallery3D': return <Sparkles className={ic} />;
+      case 'gallery3D':
+        return (
+          <div className="space-y-6">
+            <div className="bg-white rounded-xl border border-gray-200 p-5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-semibold text-gray-900">3D Curved Hero Gallery</h3>
+                  <p className="text-xs text-gray-500">
+                    Manage artworks displayed in the fixed 3D curved gallery hero section. Leave empty to use the default Citrus Season collection.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setGallery3D(prev => ({ ...prev, enabled: !prev.enabled }))}
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${gallery3D.enabled ? 'bg-gray-900' : 'bg-gray-300'}`}
+                >
+                  <span className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${gallery3D.enabled ? 'translate-x-6' : 'translate-x-1'}`} />
+                </button>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="text-sm font-semibold text-gray-900">Gallery Artworks ({gallery3D.artworks.length})</h4>
+                  <p className="text-xs text-gray-500">Add art pieces with custom images, titles, artists, and prices.</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const idx = gallery3D.artworks.length;
+                    setGallery3D(prev => ({
+                      ...prev,
+                      artworks: [
+                        ...prev.artworks,
+                        {
+                          id: `art-${Date.now()}`,
+                          title: `Untitled Work ${idx + 1}`,
+                          artist: 'Lurevi Studio',
+                          year: '2026',
+                          type: 'PRINT',
+                          medium: 'Archival Giclée on Cotton Rag',
+                          origin: 'New York',
+                          wall: idx % 2 === 0 ? 'inner' : 'outer',
+                          angle: 0.24 + idx * 0.18,
+                          aspect: 0.76,
+                          height: 3.65,
+                          basePrice: 320,
+                          remaining: 10,
+                          imageUrl: '',
+                          description: 'Curated edition from the Lurevi 3D Gallery.'
+                        }
+                      ]
+                    }));
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-900 text-white text-xs font-medium hover:bg-gray-800"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Add Art
+                </button>
+              </div>
+
+              {gallery3D.artworks.length === 0 ? (
+                <div className="text-center py-8 border border-dashed border-gray-200 rounded-lg text-xs text-gray-500">
+                  No custom artworks added yet. The homepage will display the default Citrus Season 3D gallery. Click &ldquo;Add Art&rdquo; to curate your own.
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {gallery3D.artworks.map((art, idx) => (
+                    <div key={art.id || idx} className="p-4 rounded-lg border border-gray-200 bg-gray-50/60 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold text-gray-700">Artwork #{idx + 1}</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setGallery3D(prev => ({
+                              ...prev,
+                              artworks: prev.artworks.filter((_, i) => i !== idx)
+                            }));
+                          }}
+                          className="text-xs text-red-600 hover:text-red-700 inline-flex items-center gap-1"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          Remove
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div>
+                          <label className="block text-[11px] font-medium text-gray-600 mb-1">Title</label>
+                          <input
+                            type="text"
+                            value={art.title || ''}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setGallery3D(prev => ({
+                                ...prev,
+                                artworks: prev.artworks.map((item, i) => i === idx ? { ...item, title: val } : item)
+                              }));
+                            }}
+                            className="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-md bg-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-medium text-gray-600 mb-1">Artist</label>
+                          <input
+                            type="text"
+                            value={art.artist || ''}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setGallery3D(prev => ({
+                                ...prev,
+                                artworks: prev.artworks.map((item, i) => i === idx ? { ...item, artist: val } : item)
+                              }));
+                            }}
+                            className="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-md bg-white"
+                          />
+                        </div>
+                        <div className="grid grid-cols-2 gap-2">
+                          <div>
+                            <label className="block text-[11px] font-medium text-gray-600 mb-1">Price ($)</label>
+                            <input
+                              type="number"
+                              value={art.basePrice ?? 320}
+                              onChange={(e) => {
+                                const val = Number(e.target.value) || 0;
+                                setGallery3D(prev => ({
+                                  ...prev,
+                                  artworks: prev.artworks.map((item, i) => i === idx ? { ...item, basePrice: val } : item)
+                                }));
+                              }}
+                              className="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-md bg-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[11px] font-medium text-gray-600 mb-1">Wall</label>
+                            <select
+                              value={art.wall || 'outer'}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setGallery3D(prev => ({
+                                  ...prev,
+                                  artworks: prev.artworks.map((item, i) => i === idx ? { ...item, wall: val } : item)
+                                }));
+                              }}
+                              className="w-full px-2 py-1.5 text-xs border border-gray-300 rounded-md bg-white"
+                            >
+                              <option value="inner">Inner (Left)</option>
+                              <option value="outer">Outer (Right)</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-end">
+                        <div>
+                          <label className="block text-[11px] font-medium text-gray-600 mb-1">Artwork Image URL</label>
+                          <input
+                            type="text"
+                            placeholder="https://..."
+                            value={art.imageUrl || ''}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setGallery3D(prev => ({
+                                ...prev,
+                                artworks: prev.artworks.map((item, i) => i === idx ? { ...item, imageUrl: val } : item)
+                              }));
+                            }}
+                            className="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-md bg-white"
+                          />
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-300 bg-white text-xs font-medium text-gray-700 hover:bg-gray-50 cursor-pointer">
+                            <Upload className="h-3.5 w-3.5" />
+                            {gallery3DUploadState[idx] === 'uploading' ? 'Uploading...' : 'Upload Image'}
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={async (e) => {
+                                const file = e.target.files?.[0];
+                                if (!file) return;
+                                setGallery3DUploadState(prev => ({ ...prev, [idx]: 'uploading' }));
+                                try {
+                                  const result = await ImageUploadService.uploadFile(file, 'homepage-hero-images', 'gallery3d');
+                                  if (result.success && result.url) {
+                                    setGallery3D(prev => ({
+                                      ...prev,
+                                      artworks: prev.artworks.map((item, i) => i === idx ? { ...item, imageUrl: result.url } : item)
+                                    }));
+                                    setGallery3DUploadState(prev => ({ ...prev, [idx]: 'done' }));
+                                  } else {
+                                    setGallery3DUploadState(prev => ({ ...prev, [idx]: 'error' }));
+                                  }
+                                } catch {
+                                  setGallery3DUploadState(prev => ({ ...prev, [idx]: 'error' }));
+                                }
+                              }}
+                            />
+                          </label>
+                          {art.imageUrl && (
+                            <img src={art.imageUrl} alt={art.title} className="h-8 w-8 rounded object-cover border border-gray-200" />
+                          )}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-medium text-gray-600 mb-1">Description</label>
+                        <textarea
+                          rows={2}
+                          value={art.description || ''}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setGallery3D(prev => ({
+                              ...prev,
+                              artworks: prev.artworks.map((item, i) => i === idx ? { ...item, description: val } : item)
+                            }));
+                          }}
+                          className="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-md bg-white"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        );
+
       case 'bentoHero': return <LayoutGrid className={ic} />;
       case 'hero': return <Layout className={ic} />;
       case 'popularCategoriesSlider': return <LayoutGrid className={ic} />;
@@ -1118,6 +1364,235 @@ const HomepageManagement: React.FC = () => {
             </div>
           </div>
         );
+      case 'gallery3D':
+        return (
+          <div className="space-y-6">
+            <div className="bg-white rounded-xl border border-gray-200 p-5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-semibold text-gray-900">3D Curved Hero Gallery</h3>
+                  <p className="text-xs text-gray-500">
+                    Manage artworks displayed in the fixed 3D curved gallery hero section. Leave empty to use the default Citrus Season collection.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setGallery3D(prev => ({ ...prev, enabled: !prev.enabled }))}
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${gallery3D.enabled ? 'bg-gray-900' : 'bg-gray-300'}`}
+                >
+                  <span className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${gallery3D.enabled ? 'translate-x-6' : 'translate-x-1'}`} />
+                </button>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="text-sm font-semibold text-gray-900">Gallery Artworks ({gallery3D.artworks.length})</h4>
+                  <p className="text-xs text-gray-500">Add art pieces with custom images, titles, artists, and prices.</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const idx = gallery3D.artworks.length;
+                    setGallery3D(prev => ({
+                      ...prev,
+                      artworks: [
+                        ...prev.artworks,
+                        {
+                          id: `art-${Date.now()}`,
+                          title: `Untitled Work ${idx + 1}`,
+                          artist: 'Lurevi Studio',
+                          year: '2026',
+                          type: 'PRINT',
+                          medium: 'Archival Giclée on Cotton Rag',
+                          origin: 'New York',
+                          wall: idx % 2 === 0 ? 'inner' : 'outer',
+                          angle: 0.24 + idx * 0.18,
+                          aspect: 0.76,
+                          height: 3.65,
+                          basePrice: 320,
+                          remaining: 10,
+                          imageUrl: '',
+                          description: 'Curated edition from the Lurevi 3D Gallery.'
+                        }
+                      ]
+                    }));
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-900 text-white text-xs font-medium hover:bg-gray-800"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Add Art
+                </button>
+              </div>
+
+              {gallery3D.artworks.length === 0 ? (
+                <div className="text-center py-8 border border-dashed border-gray-200 rounded-lg text-xs text-gray-500">
+                  No custom artworks added yet. The homepage will display the default Citrus Season 3D gallery. Click &ldquo;Add Art&rdquo; to curate your own.
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {gallery3D.artworks.map((art, idx) => (
+                    <div key={art.id || idx} className="p-4 rounded-lg border border-gray-200 bg-gray-50/60 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold text-gray-700">Artwork #{idx + 1}</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setGallery3D(prev => ({
+                              ...prev,
+                              artworks: prev.artworks.filter((_, i) => i !== idx)
+                            }));
+                          }}
+                          className="text-xs text-red-600 hover:text-red-700 inline-flex items-center gap-1"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          Remove
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div>
+                          <label className="block text-[11px] font-medium text-gray-600 mb-1">Title</label>
+                          <input
+                            type="text"
+                            value={art.title || ''}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setGallery3D(prev => ({
+                                ...prev,
+                                artworks: prev.artworks.map((item, i) => i === idx ? { ...item, title: val } : item)
+                              }));
+                            }}
+                            className="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-md bg-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-medium text-gray-600 mb-1">Artist</label>
+                          <input
+                            type="text"
+                            value={art.artist || ''}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setGallery3D(prev => ({
+                                ...prev,
+                                artworks: prev.artworks.map((item, i) => i === idx ? { ...item, artist: val } : item)
+                              }));
+                            }}
+                            className="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-md bg-white"
+                          />
+                        </div>
+                        <div className="grid grid-cols-2 gap-2">
+                          <div>
+                            <label className="block text-[11px] font-medium text-gray-600 mb-1">Price ($)</label>
+                            <input
+                              type="number"
+                              value={art.basePrice ?? 320}
+                              onChange={(e) => {
+                                const val = Number(e.target.value) || 0;
+                                setGallery3D(prev => ({
+                                  ...prev,
+                                  artworks: prev.artworks.map((item, i) => i === idx ? { ...item, basePrice: val } : item)
+                                }));
+                              }}
+                              className="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-md bg-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[11px] font-medium text-gray-600 mb-1">Wall</label>
+                            <select
+                              value={art.wall || 'outer'}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setGallery3D(prev => ({
+                                  ...prev,
+                                  artworks: prev.artworks.map((item, i) => i === idx ? { ...item, wall: val } : item)
+                                }));
+                              }}
+                              className="w-full px-2 py-1.5 text-xs border border-gray-300 rounded-md bg-white"
+                            >
+                              <option value="inner">Inner (Left)</option>
+                              <option value="outer">Outer (Right)</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-end">
+                        <div>
+                          <label className="block text-[11px] font-medium text-gray-600 mb-1">Artwork Image URL</label>
+                          <input
+                            type="text"
+                            placeholder="https://..."
+                            value={art.imageUrl || ''}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setGallery3D(prev => ({
+                                ...prev,
+                                artworks: prev.artworks.map((item, i) => i === idx ? { ...item, imageUrl: val } : item)
+                              }));
+                            }}
+                            className="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-md bg-white"
+                          />
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-300 bg-white text-xs font-medium text-gray-700 hover:bg-gray-50 cursor-pointer">
+                            <Upload className="h-3.5 w-3.5" />
+                            {gallery3DUploadState[idx] === 'uploading' ? 'Uploading...' : 'Upload Image'}
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={async (e) => {
+                                const file = e.target.files?.[0];
+                                if (!file) return;
+                                setGallery3DUploadState(prev => ({ ...prev, [idx]: 'uploading' }));
+                                try {
+                                  const result = await ImageUploadService.uploadFile(file, 'homepage-hero-images', 'gallery3d');
+                                  if (result.success && result.url) {
+                                    setGallery3D(prev => ({
+                                      ...prev,
+                                      artworks: prev.artworks.map((item, i) => i === idx ? { ...item, imageUrl: result.url } : item)
+                                    }));
+                                    setGallery3DUploadState(prev => ({ ...prev, [idx]: 'done' }));
+                                  } else {
+                                    setGallery3DUploadState(prev => ({ ...prev, [idx]: 'error' }));
+                                  }
+                                } catch {
+                                  setGallery3DUploadState(prev => ({ ...prev, [idx]: 'error' }));
+                                }
+                              }}
+                            />
+                          </label>
+                          {art.imageUrl && (
+                            <img src={art.imageUrl} alt={art.title} className="h-8 w-8 rounded object-cover border border-gray-200" />
+                          )}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-medium text-gray-600 mb-1">Description</label>
+                        <textarea
+                          rows={2}
+                          value={art.description || ''}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setGallery3D(prev => ({
+                              ...prev,
+                              artworks: prev.artworks.map((item, i) => i === idx ? { ...item, description: val } : item)
+                            }));
+                          }}
+                          className="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-md bg-white"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        );
+
       case 'bentoHero':
         return (
           <div className="space-y-3">
@@ -4921,6 +5396,7 @@ const HomepageManagement: React.FC = () => {
   const sections = [
     { id: 'promoBar', name: 'Promo Bar', type: 'promoBar' },
     { id: 'singleBannerHero', name: 'Single Banner Hero', type: 'singleBannerHero' },
+    { id: 'gallery3D', name: '3D Hero Gallery', type: 'gallery3D' },
     { id: 'bentoHero', name: 'Bento Hero', type: 'bentoHero' },
     { id: 'hero', name: 'Hero Section', type: 'hero' },
     { id: 'popularCategoriesSlider', name: 'Popular Categories Slider', type: 'popularCategoriesSlider' },
