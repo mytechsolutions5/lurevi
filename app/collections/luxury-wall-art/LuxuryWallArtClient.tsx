@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { ChevronDown, ChevronLeft, ChevronRight, Sparkles, ShieldCheck, Truck, Award, Eye } from 'lucide-react';
 import ProductCard from '@/src/components/ProductCard';
+import { generateProductUrl } from '@/src/utils/slugUtils';
 
 interface Product {
   id: string;
@@ -151,11 +152,15 @@ export default function LuxuryWallArtClient({ initialProducts }: Props) {
               {sliderProducts && sliderProducts.length > 0 ? (
                 <div className="w-full h-full rounded-xl overflow-hidden relative">
                   {/* Slides */}
-                  {sliderProducts.map((p, idx) => (
-                    <div
+                  {sliderProducts.map((p, idx) => {
+                    const productHref = generateProductUrl(p.categories?.[0] || 'general', p.title);
+                    return (
+                    <Link
                       key={p.id}
-                      className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                        idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'
+                      href={productHref}
+                      aria-label={`View ${p.title}`}
+                      className={`block absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                        idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
                       }`}
                     >
                       <img 
@@ -175,8 +180,9 @@ export default function LuxuryWallArtClient({ initialProducts }: Props) {
                           </h3>
                         </div>
                       )}
-                    </div>
-                  ))}
+                    </Link>
+                    );
+                  })}
 
                   {/* Manual Navigation Controls */}
                   {sliderProducts.length > 1 && (

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { generateSlug } from '@/src/utils/slugUtils';
 
 declare global {
   interface Window {
@@ -2860,21 +2861,6 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
             placardMesh.position.set(-outerW / 2 + placardW / 2, -outerH / 2 - 0.44, -0.02);
             group.add(placardMesh);
 
-            const sideCardTex = new THREE.CanvasTexture(buildMuseumSideCardCanvas(art));
-            sideCardTex.encoding = THREE.sRGBEncoding;
-            const sideCardW = 0.42;
-            const sideCardH = 0.28;
-            const sideCardMesh = new THREE.Mesh(
-              new THREE.BoxGeometry(sideCardW, sideCardH, 0.02),
-              new THREE.MeshStandardMaterial({
-                map: sideCardTex,
-                roughness: 0.82,
-                metalness: 0.0,
-              })
-            );
-            sideCardMesh.position.set(outerW / 2 + 0.34, -outerH * 0.24, -0.02);
-            group.add(sideCardMesh);
-
             group.userData = {
               art,
               baseScale: 1,
@@ -3055,8 +3041,6 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
             camera.updateMatrixWorld();
 
             const canvasEl = document.getElementById('gallery-canvas');
-            const pillEl = document.getElementById('hover-art-pill');
-            const pillLabel = document.getElementById('hover-art-label');
             const activeDisplayGroup = focusedGroup || hitGroup;
             hoveredArt = activeDisplayGroup ? activeDisplayGroup.userData.art : null;
 
@@ -3065,17 +3049,6 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
                 canvasEl.classList.add('is-hovering-art');
               } else {
                 canvasEl.classList.remove('is-hovering-art');
-              }
-            }
-
-            if (pillEl && pillLabel) {
-              if (hoveredArt && !isPointerDown && !pastGallery) {
-                pillLabel.textContent = `${hoveredArt.artist} — ${hoveredArt.title}`;
-                pillEl.classList.remove('opacity-0', 'scale-95');
-                pillEl.classList.add('opacity-100', 'scale-100');
-              } else {
-                pillEl.classList.add('opacity-0', 'scale-95');
-                pillEl.classList.remove('opacity-100', 'scale-100');
               }
             }
 
@@ -3297,9 +3270,8 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
             return;
           }
           if (galleryConfig?.artworks && galleryConfig.artworks.length > 0) {
-            const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-            const catSlug = slugify((art as any).category || 'world-cities');
-            const prodSlug = slugify(art.title);
+            const catSlug = generateSlug((art as any).category || 'world-cities');
+            const prodSlug = generateSlug(art.title);
             window.location.href = `/categories/${catSlug}/${prodSlug}`;
             return;
           }
@@ -4012,15 +3984,6 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </button>
-        </div>
-
-        <div
-          id="hover-art-pill"
-          className="opacity-0 scale-95 transition-all duration-200 fixed top-[74px] left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-[#26294A]/92 text-[#FBF7EE] text-xs font-medium tracking-[0.02em] shadow-lg flex items-center gap-2.5"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#F4A261]"></span>
-          <span id="hover-art-label">Juno Basset — Grapefruit Halves</span>
-          <span className="text-[#FBF7EE]/55 text-[10px] font-mono-label uppercase">Click to open</span>
         </div>
 
         <div className="fixed bottom-7 sm:bottom-9 left-6 sm:left-10 lg:left-12 right-6 sm:right-auto flex flex-col items-start">

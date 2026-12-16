@@ -923,6 +923,37 @@ const HomepageManagement: React.FC = () => {
     }
   };
 
+  // Popular Categories Slider per-item upload state
+  const [popularCategoryUploadState, setPopularCategoryUploadState] = useState<Record<number, 'uploading' | 'done' | 'error'>>({});
+
+  const handlePopularCategoryImageUpload = async (index: number, file: File) => {
+    if (!file) return;
+    setPopularCategoryUploadState(prev => ({ ...prev, [index]: 'uploading' }));
+    try {
+      const result = await ImageUploadService.uploadFile(file, 'homepage-hero-images', 'popular_categories');
+      if (result.success && result.url) {
+        const uploadedUrl = result.url;
+        setPopularCategoriesSlider((prev: any) => {
+          const items = Array.isArray(prev.items) ? [...prev.items] : [];
+          if (items[index]) {
+            items[index] = { ...items[index], image: uploadedUrl };
+          }
+          return { ...prev, items };
+        });
+        setPopularCategoryUploadState(prev => ({ ...prev, [index]: 'done' }));
+        setTimeout(() => setPopularCategoryUploadState(prev => { const n = { ...prev }; delete n[index]; return n; }), 2000);
+      } else {
+        setPopularCategoryUploadState(prev => ({ ...prev, [index]: 'error' }));
+        setTimeout(() => setPopularCategoryUploadState(prev => { const n = { ...prev }; delete n[index]; return n; }), 3000);
+        alert(result.error || 'Image upload failed. Please try again.');
+      }
+    } catch (err) {
+      setPopularCategoryUploadState(prev => ({ ...prev, [index]: 'error' }));
+      setTimeout(() => setPopularCategoryUploadState(prev => { const n = { ...prev }; delete n[index]; return n; }), 3000);
+      alert('Image upload failed. Please try again.');
+    }
+  };
+
   const updateBentoCardSpan = (index: number, field: 'desktopColSpan' | 'desktopRowSpan', value: number) => {
     const safeValue = Math.max(1, Math.min(3, Number(value || 1)));
     setBentoHero(prev => {
@@ -2320,40 +2351,51 @@ const HomepageManagement: React.FC = () => {
 
                     <div>
                       <label className="block text-xs font-medium text-gray-600 mb-1">Image URL</label>
-                      <div className="flex gap-2">
+                      <div className="flex items-center gap-2">
+                        {item.image && (
+                          <img
+                            src={item.image}
+                            alt={item.name || `Category ${idx + 1}`}
+                            className="w-8 h-8 rounded-full object-cover border border-gray-200 shrink-0 bg-white"
+                          />
+                        )}
                         <input
                           type="text"
-                          value={item.image}
+                          value={item.image || ''}
                           onChange={(e) => {
-                            const newItems = [...popularCategoriesSlider.items];
-                            newItems[idx] = { ...item, image: e.target.value };
-                            setPopularCategoriesSlider((prev: any) => ({ ...prev, items: newItems }));
+                            const val = e.target.value;
+                            setPopularCategoriesSlider((prev: any) => {
+                              const newItems = [...(prev.items || [])];
+                              newItems[idx] = { ...newItems[idx], image: val };
+                              return { ...prev, items: newItems };
+                            });
                           }}
-                          className="flex-1 rounded-md border border-gray-200 px-2 py-1 text-xs text-gray-900 focus:border-gray-900 focus:outline-none font-mono"
+                          className="flex-1 min-w-0 rounded-md border border-gray-200 px-2 py-1 text-xs text-gray-900 focus:border-gray-900 focus:outline-none font-mono"
                           placeholder="Image URL"
                         />
-                        <label className="flex items-center justify-center h-8 px-2 border border-gray-300 rounded-md bg-white hover:bg-gray-50 cursor-pointer transition-colors">
-                          <Upload className="w-3.5 h-3.5 text-gray-500 mr-1" />
-                          <span className="text-[11px] font-medium text-gray-700">Upload</span>
+                        <label className={`flex items-center justify-center h-8 px-2.5 border rounded-md transition-colors shrink-0 ${
+                          popularCategoryUploadState[idx] === 'uploading'
+                            ? 'border-gray-200 bg-gray-100 cursor-wait text-gray-400'
+                            : 'border-gray-300 bg-white hover:bg-gray-50 cursor-pointer text-gray-700'
+                        }`}>
+                          <Upload className={`w-3.5 h-3.5 mr-1 ${popularCategoryUploadState[idx] === 'uploading' ? 'animate-pulse text-gray-400' : 'text-gray-500'}`} />
+                          <span className="text-[11px] font-medium">
+                            {popularCategoryUploadState[idx] === 'uploading'
+                              ? 'Uploading...'
+                              : popularCategoryUploadState[idx] === 'done'
+                                ? 'Uploaded'
+                                : 'Upload'}
+                          </span>
                           <input
                             type="file"
                             accept="image/*"
-                            className="hidden"
+                            disabled={popularCategoryUploadState[idx] === 'uploading'}
+                            className="sr-only"
                             onChange={async (e) => {
                               const file = e.target.files?.[0];
+                              e.target.value = '';
                               if (file) {
-                                try {
-                                  const result = await ImageUploadService.uploadFile(file, 'homepage-hero-images', 'popular_categories');
-                                  if (result.success && result.url) {
-                                    const newItems = [...popularCategoriesSlider.items];
-                                    newItems[idx] = { ...item, image: result.url };
-                                    setPopularCategoriesSlider((prev: any) => ({ ...prev, items: newItems }));
-                                  } else {
-                                    alert(result.error || 'Upload failed');
-                                  }
-                                } catch (err) {
-                                  alert('Upload failed. Please try again.');
-                                }
+                                await handlePopularCategoryImageUpload(idx, file);
                               }
                             }}
                           />

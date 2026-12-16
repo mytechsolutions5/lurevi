@@ -177,7 +177,9 @@ export const cloudflareClient = {
         form.append('key', path);
         const res = await fetch(`/api/storage/${bucket}`, { method: 'POST', body: form });
         const json = await res.json();
-        return res.ok ? { data: { path: json.key }, error: null } : { data: null, error: json };
+        return res.ok
+          ? { data: { path: json.key }, error: null }
+          : { data: null, error: { message: json?.error || `Upload failed (${res.status})` } };
       },
       getPublicUrl(path: string) {
         return { data: { publicUrl: `/api/storage/${bucket}?key=${encodeURIComponent(path)}` } };

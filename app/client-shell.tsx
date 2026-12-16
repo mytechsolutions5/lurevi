@@ -80,11 +80,19 @@ export default function ClientShell({ children }: { children: React.ReactNode })
   const pathname = usePathname() ?? '/';
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch((err) => {
-        console.warn('Service worker registration failed:', err);
+    if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
+    const isLocalhost =
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+    if (isLocalhost) {
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((r) => r.unregister());
       });
+      return;
     }
+    navigator.serviceWorker.register('/sw.js').catch((err) => {
+      console.warn('Service worker registration failed:', err);
+    });
   }, []);
   const isAdmin = pathname.startsWith('/admin');
   const shouldHideHeader = isAdmin || HIDE_HEADER_PATHS.includes(pathname);

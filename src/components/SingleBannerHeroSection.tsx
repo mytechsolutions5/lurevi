@@ -45,11 +45,21 @@ const SingleBannerHeroSection: React.FC<SingleBannerHeroSectionProps> = ({ confi
         {/* Background Image / Gradient */}
         {image ? (
           <>
-            <img
-              src={image}
-              alt={title || 'Lurevi Premium Digital Art Prints'}
-              className="w-full h-auto block select-none pointer-events-none"
-            />
+            {buttonLink ? (
+              <Link to={buttonLink} className="block w-full" aria-label={title || 'Explore Featured Collection'}>
+                <img
+                  src={image}
+                  alt={title || 'Lurevi Premium Digital Art Prints'}
+                  className="w-full h-auto block select-none"
+                />
+              </Link>
+            ) : (
+              <img
+                src={image}
+                alt={title || 'Lurevi Premium Digital Art Prints'}
+                className="w-full h-auto block select-none pointer-events-none"
+              />
+            )}
             {/* Overlay for contrast */}
             {overlayOpacity > 0 && (
               <div 
