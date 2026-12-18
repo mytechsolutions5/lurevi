@@ -4,9 +4,9 @@ import HomepageClient from '@/src/page-components/Homepage';
 import { generateSlug } from '@/src/utils/slugUtils';
 
 export const metadata: Metadata = {
-  title: 'Lurevi — Buy Digital Art Prints, Wall Posters & Modern Decor India',
+  title: 'Lurevi — Digital Art Prints, Wall Posters & Modern Decor',
   description:
-    'Shop curated digital art prints, framed wall posters, and luxury modern decor online at Lurevi. Instant digital downloads & museum-quality prints shipped across India.',
+    'Shop curated digital art prints, framed wall posters, and modern decor at Lurevi. Instant digital downloads & museum-quality prints shipped across India.',
   alternates: { canonical: 'https://lurevi.in/' },
 };
 
