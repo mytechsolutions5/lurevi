@@ -1,9 +1,11 @@
 'use client'
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { Heart, FileText, ChevronDown, BookOpen } from 'lucide-react';
+import { ChevronDown, BookOpen } from 'lucide-react';
 import ProductCard from '@/src/components/ProductCard';
+import { useProducts } from '@/src/contexts/ProductContext';
+import { generateProductUrl } from '@/src/utils/slugUtils';
 
 interface Product {
   id: string;
@@ -27,6 +29,30 @@ interface Props {
 
 export default function DigitalArtPageClient({ initialProducts }: Props) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const { allProducts } = useProducts();
+
+  const displayProducts = useMemo(() => {
+    if (initialProducts && initialProducts.length > 0) {
+      return initialProducts;
+    }
+    return (allProducts || [])
+      .filter((p: any) => {
+        const cats = (Array.isArray(p.categories) ? p.categories : []).map((c: string) => c.toLowerCase());
+        const combined = cats.join(' ');
+        const isClothing =
+          p.gender === 'Men' || p.gender === 'Women' || p.gender === 'Unisex' ||
+          cats.some((c: string) => /men|women|unisex|clothing|hoodie|sweatshirt|t-shirt|tshirt/.test(c));
+        const isFB =
+          combined.includes('food & beverage') ||
+          combined.includes('f&b') ||
+          combined.includes('dry fruit') ||
+          combined.includes('dried fruit') ||
+          combined.includes('spice');
+        const isDigital = !p.productType || p.productType === 'digital';
+        return !isClothing && !isFB && isDigital;
+      })
+      .slice(0, 12);
+  }, [initialProducts, allProducts]);
 
   const faqs = [
     {
@@ -52,7 +78,7 @@ export default function DigitalArtPageClient({ initialProducts }: Props) {
   ];
 
   return (
-    <div className="min-h-screen bg-stone-50/50 font-sans pb-16">
+    <div className="min-h-screen bg-white font-sans pb-16">
       {/* Hero Section */}
       <section className="bg-white border-b border-stone-200/80 pt-6 pb-10 sm:pt-8 sm:pb-12 lg:pt-10 lg:pb-16 px-4 sm:px-6 lg:px-8 mb-8">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12">
@@ -86,13 +112,22 @@ export default function DigitalArtPageClient({ initialProducts }: Props) {
 
           {/* Hero Right Column */}
           <div className="w-full lg:w-1/2">
-            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden shadow-md border border-stone-200 bg-stone-100 flex items-center justify-center">
-              {initialProducts && initialProducts.length > 0 && initialProducts[0]?.images?.[0] ? (
-                <img 
-                  src={initialProducts[0].images[0]} 
-                  alt="Curated digital art print by Lurevi" 
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
+            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden shadow-md border border-stone-200 bg-white flex items-center justify-center">
+              {displayProducts.length > 0 && (displayProducts[0]?.images?.[0] || (displayProducts[0] as any)?.main_image) ? (
+                <Link
+                  href={generateProductUrl(
+                    displayProducts[0].categories?.[0] || 'general',
+                    displayProducts[0].title
+                  )}
+                  className="block w-full h-full group"
+                  aria-label={`View ${displayProducts[0].title}`}
+                >
+                  <img 
+                    src={displayProducts[0].images?.[0] || (displayProducts[0] as any).main_image} 
+                    alt={displayProducts[0].title || 'Curated digital art print by Lurevi'} 
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </Link>
               ) : (
                 <div className="text-center text-stone-400 p-8">
                   <BookOpen className="w-16 h-16 mx-auto mb-3 opacity-60" />
@@ -205,7 +240,7 @@ export default function DigitalArtPageClient({ initialProducts }: Props) {
         </div>
 
         {/* Product Grid */}
-        {initialProducts.length === 0 ? (
+        {displayProducts.length === 0 ? (
           <div className="bg-white border border-stone-200/80 rounded-2xl p-12 text-center mb-12">
             <BookOpen className="w-12 h-12 text-stone-300 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-stone-800">No products available</h3>
@@ -213,8 +248,8 @@ export default function DigitalArtPageClient({ initialProducts }: Props) {
           </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-16">
-            {initialProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {displayProducts.map((product) => (
+              <ProductCard key={product.id} product={product as any} />
             ))}
           </div>
         )}

@@ -28,23 +28,41 @@ export const revalidate = 3600;
 export default async function Page() {
   const supabase = createStaticClient();
 
-  // Fetch active digital products from the products catalog
-  let products = [];
+  // Fetch active digital art products from the products catalog
+  let products: any[] = [];
   try {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('products')
-      .select('id, title, description, price, images, rating, featured, created_date, status, categories, tags, product_type')
+      .select('id, title, description, price, original_price, discount_percentage, images, main_image, rating, featured, created_date, status, categories, tags, product_type, gender')
       .eq('status', 'active')
-      .eq('product_type', 'digital');
-    
-    products = data || [];
+      .order('featured', { ascending: false })
+      .order('created_date', { ascending: false });
+
+    if (error) {
+      console.error('Error fetching digital products for collection:', error.message);
+    }
+
+    products = (data || []).filter((p: any) => {
+      const cats = (Array.isArray(p.categories) ? p.categories : []).map((c: string) => c.toLowerCase());
+      const combined = cats.join(' ');
+      const isClothing =
+        p.gender === 'Men' || p.gender === 'Women' || p.gender === 'Unisex' ||
+        cats.some((c: string) => /men|women|unisex|clothing|hoodie|sweatshirt|t-shirt|tshirt/.test(c));
+      const isFB =
+        combined.includes('food & beverage') ||
+        combined.includes('f&b') ||
+        combined.includes('dry fruit') ||
+        combined.includes('dried fruit') ||
+        combined.includes('spice');
+      const isDigital = !p.product_type || p.product_type === 'digital';
+      return !isClothing && !isFB && isDigital;
+    });
   } catch (err) {
     console.error('Error fetching digital products for collection:', err);
   }
 
-  // Pick 5 random products
-  const shuffled = [...products].sort(() => 0.5 - Math.random());
-  const selectedProducts = shuffled.slice(0, 5);
+  // Curate top 12 featured/recent digital art prints (cleanly fills 2/3/4-column grids)
+  const selectedProducts = products.slice(0, 12);
 
   const schemas = {
     '@context': 'https://schema.org',
@@ -64,8 +82,8 @@ export default async function Page() {
         name: 'Top Digital Art Prints',
         numberOfItems: selectedProducts.length,
         itemListElement: selectedProducts.map((p, idx) => {
-          const firstImage = Array.isArray(p.images) && p.images.length > 0 ? p.images[0] : 'https://lurevi.in/logo.png';
-          const categorySlug = Array.isArray(p.categories) && p.categories.length > 0 ? p.categories[0].toLowerCase() : 'digital-art';
+          const firstImage = Array.isArray(p.images) && p.images.length > 0 ? p.images[0] : (p.main_image || 'https://lurevi.in/logo.png');
+          const categorySlug = Array.isArray(p.categories) && p.categories.length > 0 ? generateSlug(String(p.categories[0])) : 'digital-art';
           const productSlug = p.slug || generateSlug(p.title);
           
           return {

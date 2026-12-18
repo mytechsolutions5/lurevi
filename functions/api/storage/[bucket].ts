@@ -1,9 +1,25 @@
 import { Env, json } from '../_utils';
 
 function getBucket(env: Env, name: string): R2Bucket | null {
-  if (name === 'lurevi' || name === 'product-images' || name === 'blog-images') return env.R2_LUREVI;
-  if (name === 'lurevi-main-images') return env.R2_MAIN_IMAGES;
-  if (name === 'lurevi-pdfs') return env.R2_PDFS;
+  if (
+    name === 'lurevi' ||
+    name === 'product-images' ||
+    name === 'blog-images' ||
+    name === 'category-images' ||
+    name === 'review-images' ||
+    name === 'auth-images' ||
+    name === 'social-media' ||
+    name === 'product-videos' ||
+    name === 'homepage-hero-images' ||
+    name === 'homepage-slider-images' ||
+    name === 'homepage-featured-grid' ||
+    name === 'homepage-categories-images' ||
+    name === 'homepage-trending-images'
+  ) {
+    return env.R2_LUREVI;
+  }
+  if (name === 'lurevi-main-images' || name === 'main-images') return env.R2_MAIN_IMAGES;
+  if (name === 'lurevi-pdfs' || name === 'product-pdfs') return env.R2_PDFS;
   return null;
 }
 
