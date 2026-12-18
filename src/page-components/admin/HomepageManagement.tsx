@@ -779,7 +779,8 @@ const HomepageManagement: React.FC = () => {
                                       basePrice: Number(product.price) || 320,
                                       remaining: 10,
                                       imageUrl: imgUrl,
-                                      link: product.link,
+                                      category: product.category,
+                                      link: `/categories/${String(product.category || 'digital-art').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/${String(product.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`,
                                       description: `${product.title} by ${product.artist || 'Lurevi Studio'}.`
                                     }
                                   ]
@@ -1423,7 +1424,8 @@ const HomepageManagement: React.FC = () => {
                                       basePrice: Number(product.price) || 320,
                                       remaining: 10,
                                       imageUrl: imgUrl,
-                                      link: product.link,
+                                      category: product.category,
+                                      link: `/categories/${String(product.category || 'digital-art').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/${String(product.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`,
                                       description: `${product.title} by ${product.artist || 'Lurevi Studio'}.`
                                     }
                                   ]

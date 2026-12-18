@@ -3288,19 +3288,44 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
           if (txt) txt.textContent = saved ? 'Saved' : 'Save';
         }
 
-        function openArtPage(artId: string) {
+        async function openArtPage(artId: string) {
           const idx = ARTWORKS.findIndex((a) => a.id === artId);
           if (idx === -1) return;
           const art = ARTWORKS[idx];
-          if (art.link) {
+          if (art.link && art.link.startsWith('/categories/')) {
             window.location.href = art.link;
             return;
           }
           if (galleryConfig?.artworks && galleryConfig.artworks.length > 0) {
             const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-            const catSlug = slugify((art as any).category || 'world-cities');
             const prodSlug = slugify(art.title);
-            window.location.href = `/categories/${catSlug}/${prodSlug}`;
+            if ((art as any).category) {
+              const catSlug = slugify((art as any).category);
+              window.location.href = `/categories/${catSlug}/${prodSlug}`;
+              return;
+            }
+            try {
+              const res = await fetch('/api/db/products');
+              if (res.ok) {
+                const json = await res.json();
+                const products: any[] = json.data || [];
+                const match = products.find((p) => p.id === art.id || slugify(p.title || '') === prodSlug);
+                if (match) {
+                  let cat = match.category;
+                  if (!cat && match.categories) {
+                    const cats = typeof match.categories === 'string' ? JSON.parse(match.categories) : match.categories;
+                    if (Array.isArray(cats) && cats.length > 0) cat = cats[0];
+                  }
+                  const catSlug = slugify(cat || 'digital-art');
+                  const matchSlug = match.slug || slugify(match.title || art.title);
+                  window.location.href = `/categories/${catSlug}/${matchSlug}`;
+                  return;
+                }
+              }
+            } catch {
+              // fallback below
+            }
+            window.location.href = `/categories/world-cities/${prodSlug}`;
             return;
           }
           clearImageFocus();
