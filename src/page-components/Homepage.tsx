@@ -14,6 +14,7 @@ import OptimizedImage from '../components/OptimizedImage';
 import BentoHeroSection from '../components/BentoHeroSection';
 import SingleBannerHeroSection from '../components/SingleBannerHeroSection';
 import CitrusSeasonGallery3D from '../components/CitrusSeasonGallery3D';
+import FramedPerspectiveSlider from '../components/FramedPerspectiveSlider';
 import LazyHomeSection from '../components/LazyHomeSection';
 import PopularCategoriesSection from '../components/PopularCategoriesSection';
 import { NavigationVisibilityService } from '../services/navigationVisibilityService';
@@ -724,137 +725,16 @@ const Homepage: React.FC<HomepageProps> = ({
 
       {/* Page Sections that scroll over the fixed 3D gallery once it reaches the end */}
       <div className="relative z-20 bg-[#F6F3EC] shadow-[0_-20px_60px_rgba(0,0,0,0.12)]">
+      {/* Framed 3D Perspective Slider under Hero */}
+      <FramedPerspectiveSlider
+        products={realProducts}
+        slides={safeImageSlider.slides}
+        config={homepageSettings?.hero_section?.framed_slider}
+      />
+
       {/* Single Banner Hero Section */}
       {homepageSettings?.hero_section?.single_banner?.enabled && (
         <SingleBannerHeroSection config={homepageSettings.hero_section.single_banner} />
-      )}
-
-      {/* Bento Hero Section */}
-      {homepageSettings?.bento_hero?.enabled !== false && 
-       homepageSettings?.hero_section?.bento_enabled !== false && (
-        <BentoHeroSection
-          cards={
-            homepageSettings?.bento_hero?.cards ||
-            homepageSettings?.hero_section?.bento_cards ||
-            []
-          }
-        />
-      )}
-
-      {/* Standard Hero Section */}
-      {homepageSettings?.hero_section?.enabled !== false && (
-        <section className="pt-3 pb-8 px-4 bg-[#F6F3EC]">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Main Card */}
-            <div
-              className="lg:col-span-2 rounded-3xl p-8 sm:p-12 flex flex-col justify-between min-h-[380px] relative overflow-hidden group shadow-sm"
-            >
-              {heroSection.mainCard.image ? (
-                <>
-                  <OptimizedImage
-                    src={heroSection.mainCard.image}
-                    alt={heroSection.mainCard.title}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 scale-100 group-hover:scale-105"
-                    width={1000}
-                    priority={true}
-                  />
-                  {/* Dark overlay for readability */}
-                  <div className="absolute inset-0 bg-black/40 z-0" />
-                </>
-              ) : (
-                <div
-                  className={`absolute inset-0 bg-gradient-to-br ${
-                    heroSection.mainCard.gradientColors?.[0] || 'from-orange-200'
-                  } ${
-                    heroSection.mainCard.gradientColors?.[1] || 'to-orange-300'
-                  } z-0`}
-                />
-              )}
-              
-              <div className="relative z-10 flex flex-col justify-between h-full">
-                <div>
-                  <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 ${heroSection.mainCard.image ? 'text-white' : 'text-gray-900'} leading-tight font-sans`}>
-                    {heroSection.mainCard.title}
-                  </h2>
-                  <p className={`text-base sm:text-lg max-w-md ${heroSection.mainCard.image ? 'text-white/90' : 'text-gray-700'} font-sans font-normal leading-relaxed`}>
-                    {heroSection.mainCard.subtitle}
-                  </p>
-                </div>
-                
-                <div className="mt-8">
-                  <Link
-                    to={heroSection.mainCard.buttonLink}
-                    className={`inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold transition-all duration-200 shadow-sm ${
-                      heroSection.mainCard.image
-                        ? 'bg-white text-gray-900 hover:bg-gray-100'
-                        : 'bg-gray-900 text-white hover:bg-gray-800'
-                    }`}
-                  >
-                    {heroSection.mainCard.buttonText}
-                    <ArrowRight className="ml-2 w-4 h-4" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Side Cards (Featured Card & Categories Card) */}
-            <div className="flex flex-col gap-6">
-              {/* Featured Card */}
-              <Link
-                to={heroSection.featuredCard.link}
-                className="flex-1 rounded-3xl overflow-hidden relative min-h-[180px] group shadow-sm flex flex-col justify-end p-6"
-              >
-                {heroSection.featuredCard.images?.[0] && (
-                  <OptimizedImage
-                    src={heroSection.featuredCard.images[0]}
-                    alt={heroSection.featuredCard.title}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 scale-100 group-hover:scale-105"
-                    width={500}
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent z-0" />
-                <div className="relative z-10">
-                  <span className="inline-block px-2.5 py-1 bg-white/20 backdrop-blur-md text-white rounded-full text-[10px] uppercase tracking-wider font-semibold mb-2">
-                    Featured
-                  </span>
-                  <h3 className="text-white text-lg font-bold font-sans uppercase tracking-wide leading-snug">
-                    {heroSection.featuredCard.title}
-                  </h3>
-                  <p className="text-white/80 text-xs mt-1 font-sans">
-                    {heroSection.featuredCard.subtitle}
-                  </p>
-                </div>
-              </Link>
-
-              {/* Categories Card */}
-              <Link
-                to={heroSection.categoriesCard.link}
-                className="flex-1 rounded-3xl overflow-hidden relative min-h-[180px] group shadow-sm flex flex-col justify-end p-6"
-              >
-                {heroSection.categoriesCard.images?.[0] && (
-                  <OptimizedImage
-                    src={heroSection.categoriesCard.images[0]}
-                    alt={heroSection.categoriesCard.title}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 scale-100 group-hover:scale-105"
-                    width={500}
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent z-0" />
-                <div className="relative z-10">
-                  <span className="inline-block px-2.5 py-1 bg-white/20 backdrop-blur-md text-white rounded-full text-[10px] uppercase tracking-wider font-semibold mb-2">
-                    Browse
-                  </span>
-                  <h3 className="text-white text-lg font-bold font-sans uppercase tracking-wide leading-snug">
-                    {heroSection.categoriesCard.title}
-                  </h3>
-                  <p className="text-white/80 text-xs mt-1 font-sans">
-                    {heroSection.categoriesCard.subtitle}
-                  </p>
-                </div>
-              </Link>
-            </div>
-          </div>
-        </section>
       )}
 
       {/* Popular Categories Circular Section */}

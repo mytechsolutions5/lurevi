@@ -56,7 +56,7 @@ const BentoSpanSelect: React.FC<{
 );
 
 const HomepageManagement: React.FC = () => {
-  const [selectedSection, setSelectedSection] = useState<string>('hero');
+  const [selectedSection, setSelectedSection] = useState<string>('gallery3D');
   const [isPreviewMode, setIsPreviewMode] = useState<boolean>(false);
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [uploadingImage, setUploadingImage] = useState<string | null>(null);
@@ -134,6 +134,14 @@ const HomepageManagement: React.FC = () => {
               enabled: savedSettings.hero_section.gallery_3d.enabled !== false,
               artworks: Array.isArray(savedSettings.hero_section.gallery_3d.artworks)
                 ? savedSettings.hero_section.gallery_3d.artworks
+                : []
+            });
+          }
+          if (savedSettings.hero_section.framed_slider) {
+            setFramedSlider({
+              enabled: savedSettings.hero_section.framed_slider.enabled !== false,
+              items: Array.isArray(savedSettings.hero_section.framed_slider.items)
+                ? savedSettings.hero_section.framed_slider.items
                 : []
             });
           }
@@ -271,6 +279,16 @@ const HomepageManagement: React.FC = () => {
   });
   const [gallery3DUploadState, setGallery3DUploadState] = useState<Record<number, 'uploading' | 'done' | 'error'>>({});
   const [gallery3DSearch, setGallery3DSearch] = useState('');
+
+  // Framed 3D Perspective Slider State
+  const [framedSlider, setFramedSlider] = useState<{
+    enabled: boolean;
+    items: Array<{ id: string; title: string; image: string; link: string }>;
+  }>({
+    enabled: true,
+    items: []
+  });
+  const [framedSliderUploadState, setFramedSliderUploadState] = useState<Record<number, 'uploading' | 'done' | 'error'>>({});
 
   // Bento Hero State
   const [bentoHero, setBentoHero] = useState<{ cards: any[], enabled?: boolean }>({
@@ -598,7 +616,8 @@ const HomepageManagement: React.FC = () => {
           bento_cards: bentoHero.cards,
           bento_enabled: bentoHero.enabled,
           single_banner: singleBannerHero,
-          gallery_3d: gallery3D
+          gallery_3d: gallery3D,
+          framed_slider: framedSlider
         },
         image_slider: imageSlider,
         featured_grid: featuredGrid,
@@ -858,6 +877,7 @@ const HomepageManagement: React.FC = () => {
         );
 
       case 'bentoHero': return <LayoutGrid className={ic} />;
+      case 'framedSlider': return <LayoutGrid className={ic} />;
       case 'hero': return <Layout className={ic} />;
       case 'popularCategoriesSlider': return <LayoutGrid className={ic} />;
       case 'imageSlider': return <Image className={ic} />;
@@ -1529,6 +1549,171 @@ const HomepageManagement: React.FC = () => {
                   ))}
                 </div>
               )}
+            </div>
+          </div>
+        );
+
+      case 'framedSlider':
+        return (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-gray-200">
+              <div>
+                <h3 className="text-lg font-semibold text-gray-900">Framed 3D Perspective Slider</h3>
+                <p className="text-sm text-gray-500 mt-1">
+                  Manage the 5-card tilted framed print slider displayed directly under the hero section.
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="text-sm text-gray-600">{framedSlider.enabled !== false ? 'Visible' : 'Hidden'}</span>
+                <button
+                  type="button"
+                  onClick={() => setFramedSlider(prev => ({ ...prev, enabled: prev.enabled === false }))}
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${framedSlider.enabled !== false ? 'bg-gray-900' : 'bg-gray-300'}`}
+                >
+                  <span className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${framedSlider.enabled !== false ? 'translate-x-6' : 'translate-x-1'}`} />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <p className="text-sm text-gray-600">
+                Custom slides: <span className="font-semibold">{framedSlider.items.length}</span>
+                {framedSlider.items.length === 0 && (
+                  <span className="ml-2 text-xs text-gray-500">(Automatically uses active products when empty)</span>
+                )}
+              </p>
+              <button
+                type="button"
+                onClick={() =>
+                  setFramedSlider(prev => ({
+                    ...prev,
+                    items: [
+                      ...prev.items,
+                      {
+                        id: `framed-${Date.now()}`,
+                        title: `Artwork ${prev.items.length + 1}`,
+                        image: '',
+                        link: '/browse'
+                      }
+                    ]
+                  }))
+                }
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-900 text-white text-sm font-medium rounded-lg hover:bg-gray-800 transition-colors"
+              >
+                <Plus size={16} />
+                Add Slide
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {framedSlider.items.map((item, idx) => (
+                <div key={item.id} className="border border-gray-200 rounded-xl p-4 bg-white space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">Slide {idx + 1}</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setFramedSlider(prev => ({
+                          ...prev,
+                          items: prev.items.filter((_, i) => i !== idx)
+                        }))
+                      }
+                      className="text-xs text-red-600 hover:text-red-700 font-medium"
+                    >
+                      Remove
+                    </button>
+                  </div>
+
+                  {item.image && (
+                    <div className="h-32 w-24 rounded-md overflow-hidden border border-gray-200 bg-gray-50">
+                      <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+                    </div>
+                  )}
+
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 mb-1">Title</label>
+                    <input
+                      type="text"
+                      value={item.title}
+                      onChange={e => {
+                        const val = e.target.value;
+                        setFramedSlider(prev => ({
+                          ...prev,
+                          items: prev.items.map((it, i) => (i === idx ? { ...it, title: val } : it))
+                        }));
+                      }}
+                      className="w-full px-3 py-1.5 text-sm border border-gray-300 rounded-lg focus:ring-1 focus:ring-gray-900 focus:border-gray-900"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 mb-1">Link URL</label>
+                    <input
+                      type="text"
+                      value={item.link}
+                      onChange={e => {
+                        const val = e.target.value;
+                        setFramedSlider(prev => ({
+                          ...prev,
+                          items: prev.items.map((it, i) => (i === idx ? { ...it, link: val } : it))
+                        }));
+                      }}
+                      placeholder="/browse"
+                      className="w-full px-3 py-1.5 text-sm border border-gray-300 rounded-lg focus:ring-1 focus:ring-gray-900 focus:border-gray-900"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 mb-1">Image URL</label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={item.image}
+                        onChange={e => {
+                          const val = e.target.value;
+                          setFramedSlider(prev => ({
+                            ...prev,
+                            items: prev.items.map((it, i) => (i === idx ? { ...it, image: val } : it))
+                          }));
+                        }}
+                        placeholder="https://..."
+                        className="flex-1 px-3 py-1.5 text-sm border border-gray-300 rounded-lg focus:ring-1 focus:ring-gray-900 focus:border-gray-900"
+                      />
+                      <label className="px-3 py-1.5 text-xs font-medium bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg cursor-pointer whitespace-nowrap flex items-center">
+                        {framedSliderUploadState[idx] === 'uploading'
+                          ? 'Uploading...'
+                          : framedSliderUploadState[idx] === 'done'
+                          ? 'Uploaded'
+                          : 'Upload'}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={async e => {
+                            const file = e.target.files?.[0];
+                            if (!file) return;
+                            setFramedSliderUploadState(prev => ({ ...prev, [idx]: 'uploading' }));
+                            try {
+                              const result = await ImageUploadService.uploadFile(file, 'homepage-hero-images', 'framed-slider');
+                              if (result?.url) {
+                                setFramedSlider(prev => ({
+                                  ...prev,
+                                  items: prev.items.map((it, i) => (i === idx ? { ...it, image: result.url } : it))
+                                }));
+                                setFramedSliderUploadState(prev => ({ ...prev, [idx]: 'done' }));
+                              } else {
+                                setFramedSliderUploadState(prev => ({ ...prev, [idx]: 'error' }));
+                              }
+                            } catch {
+                              setFramedSliderUploadState(prev => ({ ...prev, [idx]: 'error' }));
+                            }
+                          }}
+                        />
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         );
@@ -5348,8 +5533,7 @@ const HomepageManagement: React.FC = () => {
     { id: 'promoBar', name: 'Promo Bar', type: 'promoBar' },
     { id: 'singleBannerHero', name: 'Single Banner Hero', type: 'singleBannerHero' },
     { id: 'gallery3D', name: '3D Hero Gallery', type: 'gallery3D' },
-    { id: 'bentoHero', name: 'Bento Hero', type: 'bentoHero' },
-    { id: 'hero', name: 'Hero Section', type: 'hero' },
+    { id: 'framedSlider', name: 'Framed Slider', type: 'framedSlider' },
     { id: 'popularCategoriesSlider', name: 'Popular Categories Slider', type: 'popularCategoriesSlider' },
     { id: 'imageSlider', name: 'Image Slider', type: 'imageSlider' },
     { id: 'featuredGrid', name: 'Featured Grid', type: 'featuredGrid' },
