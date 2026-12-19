@@ -15,6 +15,7 @@ import BentoHeroSection from '../components/BentoHeroSection';
 import SingleBannerHeroSection from '../components/SingleBannerHeroSection';
 import CitrusSeasonGallery3D from '../components/CitrusSeasonGallery3D';
 import FramedPerspectiveSlider from '../components/FramedPerspectiveSlider';
+import CurvedStripGallery from '../components/CurvedStripGallery';
 import LazyHomeSection from '../components/LazyHomeSection';
 import PopularCategoriesSection from '../components/PopularCategoriesSection';
 import { NavigationVisibilityService } from '../services/navigationVisibilityService';
@@ -730,6 +731,13 @@ const Homepage: React.FC<HomepageProps> = ({
         products={realProducts}
         slides={safeImageSlider.slides}
         config={homepageSettings?.hero_section?.framed_slider}
+      />
+
+      {/* Curved Strip Gallery (image-only) */}
+      <CurvedStripGallery
+        products={realProducts}
+        slides={safeImageSlider.slides}
+        config={homepageSettings?.hero_section?.curved_strip}
       />
 
       {/* Single Banner Hero Section */}
