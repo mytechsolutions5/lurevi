@@ -384,7 +384,10 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
             ? galleryConfig.artworks.map((a, idx) => ({
                 ...a,
                 id: a.id || `admin-art-${idx}`,
-                artist: a.artist || 'Lurevi Studio',
+                artist:
+                  !a.artist || /^unknown\s*artist$/i.test(String(a.artist).trim())
+                    ? ''
+                    : String(a.artist).trim(),
                 title: a.title || `Artwork ${idx + 1}`,
                 year: a.year || '2026',
                 type: a.type || 'PRINT',
@@ -394,7 +397,10 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
                 angle: typeof a.angle === 'number' ? a.angle : 0.24 + idx * 0.18,
                 aspect: typeof a.aspect === 'number' ? a.aspect : 0.76,
                 height: typeof a.height === 'number' ? a.height : 3.65,
-                basePrice: typeof a.basePrice === 'number' ? a.basePrice : 320,
+                basePrice:
+                  Number.isFinite(Number(a.basePrice)) && Number(a.basePrice) > 0
+                    ? Number(a.basePrice)
+                    : 320,
                 remaining: typeof a.remaining === 'number' ? a.remaining : 10,
                 theme: a.theme || 'grapefruit',
                 description: a.description || 'Curated edition from the Lurevi 3D Gallery.',
@@ -3191,12 +3197,17 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
             oakShell.appendChild(thumb);
             frameWrap.appendChild(oakShell);
 
+            const hasArtist = Boolean(art.artist && !/^unknown\s*artist$/i.test(art.artist.trim()));
             const meta = document.createElement('div');
             meta.className = 'mt-4 flex items-start justify-between gap-3';
             meta.innerHTML = `
               <div>
-                <h3 class="font-serif-editorial text-xl font-bold text-[#222538] leading-tight group-hover:underline underline-offset-4">${art.artist}</h3>
-                <p class="font-serif-editorial italic text-lg text-[#665F56] leading-snug">${art.title}</p>
+                ${
+                  hasArtist
+                    ? `<h3 class="font-serif-editorial text-xl font-bold text-[#222538] leading-tight group-hover:underline underline-offset-4">${art.artist}</h3>
+                       <p class="font-serif-editorial italic text-lg text-[#665F56] leading-snug">${art.title}</p>`
+                    : `<h3 class="font-serif-editorial text-xl font-bold text-[#222538] leading-tight group-hover:underline underline-offset-4">${art.title}</h3>`
+                }
                 <p class="mt-1 font-mono-label text-[10px] tracking-[0.12em] uppercase text-[#8E867A]">${art.year} · ${art.type}</p>
               </div>
               <span class="text-xs font-semibold text-[#2A2E47] mt-1">${formatPrice(art.basePrice, 'small')}</span>
