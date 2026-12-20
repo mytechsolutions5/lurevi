@@ -1820,6 +1820,7 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
         const MAX_THETA = 2.22;
 
         const CURRENCIES: Record<string, { symbol: string; rate: number }> = {
+          INR: { symbol: '₹', rate: 1 },
           USD: { symbol: '$', rate: 1 },
           EUR: { symbol: '€', rate: 0.92 },
           GBP: { symbol: '£', rate: 0.79 },
@@ -1835,7 +1836,7 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
           mode: 'gallery' as 'gallery' | 'list',
           activeArtId: null as string | null,
           nearestIndex: -1,
-          currency: 'USD',
+          currency: 'INR',
           selectedFrame: 'black',
           selectedSize: 'small',
           isZoomed: false,
