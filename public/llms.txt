@@ -4,21 +4,21 @@
 > Premium digital art and print marketplace.
 
 ## Canonical Site
-- Domain: https://lurevi.in
-- Preferred canonical URLs: https://lurevi.in/*
-- Sitemap: https://lurevi.in/sitemap.xml
+- Domain: [lurevi.in](https://lurevi.in)
+- Preferred canonical URLs: `https://lurevi.in/*`
+- Sitemap: [Sitemap](https://lurevi.in/sitemap.xml)
 
 ## Primary Public URLs
-- Homepage: https://lurevi.in/
-- Browse: https://lurevi.in/browse
-- Categories: https://lurevi.in/categories
-- Shop: https://lurevi.in/shop
-- Contact: https://lurevi.in/contact-us
-- FAQ: https://lurevi.in/faq
-- Shipping: https://lurevi.in/shipping-info
-- Returns: https://lurevi.in/returns-and-refunds
-- Terms: https://lurevi.in/terms-and-conditions
-- Privacy: https://lurevi.in/privacy
+- [Homepage](https://lurevi.in/)
+- [Browse](https://lurevi.in/browse)
+- [Categories](https://lurevi.in/categories)
+- [Shop](https://lurevi.in/shop)
+- [Contact](https://lurevi.in/contact-us)
+- [FAQ](https://lurevi.in/faq)
+- [Shipping](https://lurevi.in/shipping-info)
+- [Returns](https://lurevi.in/returns-and-refunds)
+- [Terms](https://lurevi.in/terms-and-conditions)
+- [Privacy](https://lurevi.in/privacy)
 
 ## Business Summary
 Lurevi offers curated digital artworks, premium print products, and selected physical poster/print options.

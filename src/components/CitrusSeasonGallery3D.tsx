@@ -1800,8 +1800,20 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
         }
 
         ARTWORKS.forEach((art) => {
-          const cw = Math.round(832 * art.aspect);
-          artworkCanvases.set(art.id, paintArtworkToCanvas(art, cw, 832));
+          const ch = 512;
+          const cw = Math.round(ch * art.aspect);
+          if (art.imageUrl || art.imageFile) {
+            // Avoid flashing procedural demo art before real wall art finishes loading
+            const c = document.createElement('canvas');
+            c.width = cw;
+            c.height = ch;
+            const ctx = c.getContext('2d')!;
+            ctx.fillStyle = '#EFEAE0';
+            ctx.fillRect(0, 0, cw, ch);
+            artworkCanvases.set(art.id, c);
+          } else {
+            artworkCanvases.set(art.id, paintArtworkToCanvas(art, cw, ch));
+          }
         });
 
         // =======================================================================
@@ -3858,7 +3870,6 @@ const CitrusSeasonGallery3D: React.FC<CitrusSeasonGallery3DProps> = ({ galleryCo
   return (
     <div ref={rootRef} className="zestwell-gallery-root">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
         .zestwell-gallery-root {
           --cream-bg: #F6F3EC;

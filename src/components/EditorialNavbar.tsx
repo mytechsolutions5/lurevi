@@ -109,7 +109,7 @@ const EditorialNavbar: React.FC = () => {
             aria-label="Search artworks or products"
             className="w-36 lg:w-48 pl-8 pr-11 py-1.5 rounded-full bg-[#FAF8F3] border border-[#2A2E47]/15 text-xs text-[#222538] placeholder:text-[#8E867B] focus:outline-none focus:border-[#2A2E47]/45 transition-all"
           />
-          <span className="pointer-events-none absolute right-2.5 px-1.5 py-0.5 rounded text-[10px] font-mono text-[#8E867B] bg-[#EFECE5] border border-[#2A2E47]/10">
+          <span className="pointer-events-none absolute right-2.5 px-1.5 py-0.5 rounded text-[10px] font-mono text-[#524E48] bg-[#EFECE5] border border-[#2A2E47]/15">
             ⌘K
           </span>
         </form>

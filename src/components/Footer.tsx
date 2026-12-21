@@ -20,7 +20,7 @@ const Footer: React.FC = () => {
         {/* Newsletter Section */}
         <div className="mb-8 border-b border-gray-200 pb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="max-w-md">
-            <h3 className="text-lg font-bold text-gray-900" style={{ fontFamily: "'Outfit', sans-serif" }}>Join the Lurevi Club</h3>
+            <h2 className="text-lg font-bold text-gray-900" style={{ fontFamily: "'Outfit', sans-serif" }}>Join the Lurevi Club</h2>
             <p className="mt-1 text-xs text-gray-600">
               Subscribe to receive updates on new curated digital art, premium wall prints, and exclusive offers.
             </p>
